@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuentos en español</title>
+<meta name="claude:search" content="A Spanish graded reader with forty-one short stories at two beginner levels: first steps (pre-A1) and A1. Each story takes about two to three minutes to read, has a tap-to-show English translation, can be read aloud or blacked out for listening practice, lists key vocabulary, and ends with a ten-question reading comprehension quiz that is scored on the spot. Like a graded reader or language-learning workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1d1416,#f3ecec);--mute:light-dark(#6b5a5d,#b9a9ab);--red:light-dark(#b3122e,#e2405c);--band:light-dark(#b3122e,#5c0c1b);--sun:#f2b705;--line:light-dark(#ecdfe0,#33272a);--soft:light-dark(#fbf3f3,#1e1719);--ok:light-dark(#1f7a3d,#5ccf86);--bad:light-dark(#b3122e,#ff7088);--en:light-dark(#2d5d8a,#8fc0ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#fff;padding:30px 0 26px}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.hero p{margin:.5em 0 0;max-width:64ch;font-size:17px;color:#fde9ec}
+.levels{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.levels button{border:2px solid rgba(255,255,255,.5);background:none;color:#fff;padding:8px 16px;font-weight:700;text-align:left;line-height:1.2}
+.levels button small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.levels button.on{background:var(--sun);border-color:var(--sun);color:#2a1a00}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.card{background:rgba(255,255,255,.14);border:0;color:#fff;text-align:left;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-height:64px;transition:background .15s}
+.card:hover{background:rgba(255,255,255,.26)}
+.card b{font-size:13px;font-weight:700;opacity:.8}
+.card span{font-size:15px;font-weight:700;line-height:1.2}
+.card i{font-style:normal;font-size:12px;color:var(--sun)}
+.card.on{background:#fff;color:#2a1014}.card.on i{color:var(--red)}
+@media(max-width:600px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.card{flex:0 0 150px;scroll-snap-align:start}}
+</style>
+<header class="hero"><div class="wrap">
+ <h1>Cuentos en español</h1>
+ <p>Short stories for beginners. Read one (or listen to it), check the English if you get stuck, then take the 10-question test at the end.</p>
+ <div class="levels" id="levels"></div>
+ <nav class="cards" id="cards" aria-label="Stories"></nav>
+</div></header>
+
+<style>
+main{padding:26px 0 60px}
+.top{border-bottom:2px solid var(--line);padding-bottom:14px}
+.top h2{font-size:clamp(28px,4.4vw,40px);font-weight:800}
+.top .en-title{font-family:Literata,serif;font-style:italic;color:var(--en);font-size:18px;margin-top:4px}
+.meta{color:var(--mute);font-size:15px;margin-top:6px}
+.lvl{display:inline-block;background:var(--red);color:#fff;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tools button,.nav button{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px;font-weight:700}
+.tools button.main,.nav button.main{background:var(--red);border-color:var(--red);color:#fff}
+.tools button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;margin-top:22px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.story{font-family:Literata,Georgia,serif;font-size:clamp(18px,2.1vw,20px);line-height:1.7;max-width:66ch}
+.story .es{margin:0}
+.story .en{margin:.35em 0 0;font-style:italic;color:var(--en);font-size:.88em;line-height:1.55;border-left:3px solid var(--en);padding-left:12px}
+.story .par{margin:0 0 1.1em}
+.story:not(.show-en) .en{display:none}
+.story .es.reading{background:var(--soft);box-shadow:-10px 0 0 var(--soft),10px 0 0 var(--soft);border-radius:4px}
+.story.hide .es{background:var(--ink);color:transparent;border-radius:4px;user-select:none;cursor:pointer}
+.story.hide .es.reading{outline:4px solid var(--sun);outline-offset:3px;box-shadow:none}
+.story.hide .es.peek{background:none;color:inherit;user-select:auto}
+.hidetip{font-size:14px;color:var(--mute);margin:0 0 12px}
+aside .box{background:var(--soft);border-radius:14px;padding:18px 18px 10px;position:sticky;top:16px}
+aside h3{font-size:18px;margin-bottom:10px}
+aside dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+aside dt{font-weight:700;font-family:Literata,serif}
+aside dd{margin:0;color:var(--mute)}
+aside .tip{font-size:14px;color:var(--mute);margin:14px 0 8px}
+.speed{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.speed input{flex:1}
+</style>
+<style>
+.quiz{margin-top:34px;border-top:2px solid var(--line);padding-top:26px;max-width:760px}
+.quiz h2{font-size:clamp(26px,3.6vw,34px);font-weight:800}
+.quiz .sub{color:var(--mute);margin:.4em 0 1.2em}
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.q legend{font-weight:700;font-size:17px;padding:0 4px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:9px;min-height:44px;cursor:pointer}
+.q label:hover{background:var(--soft)}
+.q input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+.q.right{border-color:var(--ok)}.q.wrong{border-color:var(--bad)}
+.q label.good{background:color-mix(in srgb,var(--ok) 16%,transparent);font-weight:700}
+.q label.miss{background:color-mix(in srgb,var(--bad) 14%,transparent);text-decoration:line-through}
+.why{margin:8px 4px 0;font-size:15px;color:var(--mute)}
+.score{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--band);color:#fff;border-radius:14px;padding:18px 20px;margin:18px 0}
+.score b{font-size:44px;font-weight:800;line-height:1}
+.score p{margin:0;flex:1 1 220px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.note{font-size:14px;color:var(--mute);margin-top:30px}
+</style>
+<main><div class="wrap">
+ <div class="top">
+  <h2 id="title"></h2><div class="en-title" id="entitle" hidden></div>
+  <div class="meta" id="meta"></div>
+  <div class="tools">
+   <button class="main" id="play" type="button">▶ Escuchar</button>
+   <button id="stop" type="button">■ Parar</button>
+   <button id="eng" type="button" aria-pressed="false">English</button>
+   <button id="hide" type="button" aria-pressed="false">Ocultar texto</button>
+  </div>
+ </div>
+ <div class="grid">
+  <div><p class="hidetip" id="hidetip" hidden>The Spanish is blacked out for listening practice. Tap a paragraph to peek at it, or press “Mostrar texto”.</p>
+  <article class="story" id="story"></article></div>
+  <aside><div class="box">
+   <h3>Vocabulario</h3>
+   <dl id="vocab"></dl>
+   <p class="tip">“Escuchar” reads the story aloud with your device's Spanish voice.</p>
+   <div class="speed"><label for="rate">Velocidad</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05" value="0.8"><span id="rateV">0.80×</span></div>
+  </div></aside>
+ </div>
+ <form class="quiz" id="quiz">
+  <h2>Comprensión: 10 preguntas</h2>
+  <p class="sub">Choose one answer for each question, then press “Corregir”. You can look back at the story.</p>
+  <div id="qs"></div>
+  <div id="score"></div>
+  <div class="nav"><button class="main" type="submit" id="check">Corregir</button><button type="button" id="retry">Intentar de nuevo</button><button type="button" id="prev">← Anterior</button><button type="button" id="next">Siguiente →</button></div>
+ </form>
+ <p class="note">Stories, translations and questions were written for this page. Scores and settings are saved on this device only.</p>
+</div></main>
+
+<script>
+const PRE=[],A1=[];
+PRE.push(
+{t:'Me llamo Ana',e:'My name is Ana',v:'me llamo=my name is|tengo=I have|años=years (old)|vivo=I live|el trabajo=work, job|también=also',
+p:[
+['Hola. Me llamo Ana. Tengo veinticinco años. Soy de México, pero vivo en Madrid. Madrid es una ciudad grande y bonita.','Hello. My name is Ana. I am twenty-five years old. I am from Mexico, but I live in Madrid. Madrid is a big, pretty city.'],
+['Vivo en un piso pequeño. El piso tiene una cocina, un baño y un dormitorio. Mi dormitorio es azul. Tengo una cama, una mesa y muchos libros.','I live in a small apartment. The apartment has a kitchen, a bathroom and a bedroom. My bedroom is blue. I have a bed, a table and many books.'],
+['Soy profesora. Trabajo en una escuela. Mis estudiantes son niños de ocho años. Son simpáticos, pero hablan mucho. Me gusta mi trabajo.','I am a teacher. I work in a school. My students are eight-year-old children. They are nice, but they talk a lot. I like my job.'],
+['Tengo un hermano. Se llama Diego. Diego tiene treinta años. Vive en México con mis padres. Hablo con él por teléfono los domingos.','I have a brother. His name is Diego. Diego is thirty years old. He lives in Mexico with my parents. I talk to him on the phone on Sundays.'],
+['Por la mañana, bebo café. No como mucho. Voy a la escuela en autobús. El autobús es rojo y llega a las ocho.','In the morning, I drink coffee. I do not eat much. I go to school by bus. The bus is red and it arrives at eight.'],
+['Por la tarde, camino en el parque. Me gusta el parque porque hay árboles, flores y patos. Los sábados, voy al cine con mi amiga Laura.','In the afternoon, I walk in the park. I like the park because there are trees, flowers and ducks. On Saturdays, I go to the movies with my friend Laura.'],
+['Me gusta Madrid, pero también me gusta México. Mi comida favorita es la comida mexicana. ¡Me gustan mucho los tacos!','I like Madrid, but I also like Mexico. My favorite food is Mexican food. I really like tacos!']],
+q:[
+['¿Cuántos años tiene Ana?','Veinticinco','Treinta','Ocho','Veinte','«Tengo veinticinco años.»'],
+['¿De dónde es Ana?','De México','De Madrid','De Argentina','De Colombia','«Soy de México.»'],
+['¿Dónde vive Ana?','En Madrid','En México','En Barcelona','En Sevilla','«…vivo en Madrid.»'],
+['¿De qué color es el dormitorio?','Azul','Rojo','Blanco','Verde','«Mi dormitorio es azul.»'],
+['¿Qué trabajo tiene Ana?','Es profesora','Es médica','Es estudiante','Es camarera','«Soy profesora.»'],
+['¿Cómo se llama su hermano?','Diego','Carlos','Pablo','Luis','«Se llama Diego.»'],
+['¿Cuándo habla Ana con su hermano?','Los domingos','Los sábados','Todos los días','Los lunes','«Hablo con él por teléfono los domingos.»'],
+['¿Cómo va Ana a la escuela?','En autobús','En coche','A pie','En bicicleta','«Voy a la escuela en autobús.»'],
+['¿Qué hace Ana los sábados?','Va al cine con Laura','Trabaja','Visita a su hermano','Cocina tacos','«Los sábados, voy al cine con mi amiga Laura.»'],
+['¿Cuál es su comida favorita?','La comida mexicana','La pizza','La comida española','La paella','«Mi comida favorita es la comida mexicana.»']]},
+
+{t:'Mi familia',e:'My family',v:'el padre=father|la madre=mother|la hermana=sister|los abuelos=grandparents|alto=tall|el perro=dog',
+p:[
+['Me llamo Pedro. Tengo diez años. Mi familia es grande. Somos seis personas en casa: mi padre, mi madre, mis dos hermanas, mi abuela y yo.','My name is Pedro. I am ten years old. My family is big. There are six people at home: my father, my mother, my two sisters, my grandmother and me.'],
+['Mi padre se llama Antonio. Es alto y tiene el pelo negro. Es médico y trabaja en un hospital. Trabaja mucho, pero los domingos juega al fútbol conmigo.','My father\'s name is Antonio. He is tall and has black hair. He is a doctor and works in a hospital. He works a lot, but on Sundays he plays soccer with me.'],
+['Mi madre se llama Isabel. Es baja y tiene el pelo rubio. Es ingeniera. Le gusta mucho leer y cocinar. Su comida es muy buena.','My mother\'s name is Isabel. She is short and has blond hair. She is an engineer. She really likes to read and to cook. Her food is very good.'],
+['Mis hermanas se llaman Sofía y Marta. Sofía tiene quince años y Marta tiene seis. Sofía escucha música todo el día. Marta es pequeña y juega con sus muñecas.','My sisters are called Sofía and Marta. Sofía is fifteen and Marta is six. Sofía listens to music all day. Marta is little and plays with her dolls.'],
+['Mi abuela se llama Carmen. Tiene setenta y ocho años. Vive con nosotros. Es muy simpática y cuenta historias de su pueblo. Me gustan mucho sus historias.','My grandmother\'s name is Carmen. She is seventy-eight years old. She lives with us. She is very nice and tells stories about her village. I really like her stories.'],
+['También tenemos un perro. Se llama Chispa. Es pequeño y blanco. Chispa duerme en mi habitación.','We also have a dog. His name is Chispa. He is small and white. Chispa sleeps in my room.'],
+['Por la noche, cenamos todos juntos en la cocina. Hablamos mucho y reímos. Me gusta mucho mi familia.','At night, we all have dinner together in the kitchen. We talk a lot and laugh. I really like my family.']],
+q:[
+['¿Cuántas personas hay en la casa de Pedro?','Seis','Cuatro','Cinco','Siete','«Somos seis personas en casa.»'],
+['¿Cuál es el trabajo del padre?','Es médico','Es profesor','Es ingeniero','Es cocinero','«Es médico y trabaja en un hospital.»'],
+['¿Qué hace el padre los domingos?','Juega al fútbol con Pedro','Trabaja en el hospital','Cocina','Lee','«…los domingos juega al fútbol conmigo.»'],
+['¿Cómo es la madre?','Baja y rubia','Alta y morena','Alta y rubia','Baja y morena','«Es baja y tiene el pelo rubio.»'],
+['¿Qué le gusta a la madre?','Leer y cocinar','Jugar al fútbol','Escuchar música','Ver la televisión','«Le gusta mucho leer y cocinar.»'],
+['¿Cuántos años tiene Sofía?','Quince','Seis','Diez','Doce','«Sofía tiene quince años.»'],
+['¿Qué hace Marta?','Juega con sus muñecas','Escucha música','Lee libros','Juega al fútbol','«Marta… juega con sus muñecas.»'],
+['¿Qué cuenta la abuela?','Historias de su pueblo','Chistes','Noticias','Canciones','«…cuenta historias de su pueblo.»'],
+['¿Cómo es el perro Chispa?','Pequeño y blanco','Grande y negro','Pequeño y marrón','Grande y blanco','«Es pequeño y blanco.»'],
+['¿Dónde cena la familia?','En la cocina','En el jardín','En un restaurante','En el salón','«…cenamos todos juntos en la cocina.»']]},
+
+{t:'El desayuno',e:'Breakfast',v:'el desayuno=breakfast|el pan=bread|la leche=milk|el zumo=juice|la mantequilla=butter|rápido=quickly, fast',
+p:[
+['Me llamo Luis. Vivo en Valencia con mi mujer, Elena, y mi hija, Paula. Paula tiene cuatro años. Todos los días, el desayuno es a las siete y media.','My name is Luis. I live in Valencia with my wife, Elena, and my daughter, Paula. Paula is four years old. Every day, breakfast is at seven thirty.'],
+['Yo preparo el desayuno. Primero, hago café. Me gusta el café con leche y sin azúcar. Elena bebe té verde. No le gusta el café.','I make breakfast. First, I make coffee. I like coffee with milk and no sugar. Elena drinks green tea. She does not like coffee.'],
+['Paula bebe un vaso de leche con cacao. También come cereales. Le gustan los cereales con chocolate, pero solo los come los domingos.','Paula drinks a glass of milk with cocoa. She also eats cereal. She likes chocolate cereal, but she only eats it on Sundays.'],
+['Yo como pan con tomate y aceite de oliva. Es un desayuno típico de España. Elena come pan con mantequilla y mermelada de fresa.','I eat bread with tomato and olive oil. It is a typical Spanish breakfast. Elena eats bread with butter and strawberry jam.'],
+['También tenemos fruta: plátanos, manzanas y naranjas. Con las naranjas hago zumo. El zumo de naranja de Valencia es muy bueno.','We also have fruit: bananas, apples and oranges. I make juice with the oranges. Orange juice from Valencia is very good.'],
+['Los lunes, los martes y los miércoles, desayunamos rápido porque trabajamos. Elena trabaja en un banco y yo trabajo en una oficina.','On Mondays, Tuesdays and Wednesdays, we eat breakfast quickly because we work. Elena works in a bank and I work in an office.'],
+['Los sábados, desayunamos en un café cerca de casa. Paula come churros. Está muy contenta.','On Saturdays, we eat breakfast at a café near home. Paula eats churros. She is very happy.']],
+q:[
+['¿Dónde vive Luis?','En Valencia','En Madrid','En Sevilla','En Bilbao','«Vivo en Valencia…»'],
+['¿Cuántos años tiene Paula?','Cuatro','Cinco','Tres','Siete','«Paula tiene cuatro años.»'],
+['¿A qué hora es el desayuno?','A las siete y media','A las ocho','A las siete','A las nueve','«…el desayuno es a las siete y media.»'],
+['¿Cómo le gusta el café a Luis?','Con leche y sin azúcar','Solo y con azúcar','Con leche y con azúcar','No le gusta el café','«Me gusta el café con leche y sin azúcar.»'],
+['¿Qué bebe Elena?','Té verde','Café','Zumo','Leche','«Elena bebe té verde.»'],
+['¿Cuándo come Paula cereales con chocolate?','Solo los domingos','Todos los días','Los lunes','Nunca','«…solo los come los domingos.»'],
+['¿Qué come Luis?','Pan con tomate y aceite','Cereales','Churros','Pan con mermelada','«Yo como pan con tomate y aceite de oliva.»'],
+['¿Con qué fruta hace zumo Luis?','Con naranjas','Con manzanas','Con plátanos','Con fresas','«Con las naranjas hago zumo.»'],
+['¿Dónde trabaja Elena?','En un banco','En una oficina','En una escuela','En un café','«Elena trabaja en un banco…»'],
+['¿Qué come Paula los sábados?','Churros','Pan con tomate','Fruta','Cereales','«Paula come churros.»']]},
+
+{t:'Mi gato Coco',e:'My cat Coco',v:'el gato=cat|gordo=fat|dormir=to sleep|la ventana=window|el pájaro=bird|jugar=to play',
+p:[
+['Me llamo Teresa. Tengo un gato. Se llama Coco. Coco es naranja y blanco. Es un poco gordo porque come mucho.','My name is Teresa. I have a cat. His name is Coco. Coco is orange and white. He is a little fat because he eats a lot.'],
+['Coco tiene seis años. Vive conmigo en una casa con jardín. Coco duerme mucho. Duerme en el sofá, en la cama y en mi silla favorita.','Coco is six years old. He lives with me in a house with a garden. Coco sleeps a lot. He sleeps on the sofa, on the bed and on my favorite chair.'],
+['Por la mañana, Coco está en la ventana de la cocina. Mira los pájaros en el jardín. Los pájaros cantan, y Coco mueve la cola.','In the morning, Coco is at the kitchen window. He watches the birds in the garden. The birds sing, and Coco moves his tail.'],
+['A Coco le gusta el pescado. No le gusta el agua. Cuando llueve, Coco no sale de casa. Está debajo de la mesa.','Coco likes fish. He does not like water. When it rains, Coco does not go out of the house. He is under the table.'],
+['Por la tarde, Coco juega con una pelota pequeña. La pelota es verde. Coco corre por la casa detrás de la pelota. Es muy divertido.','In the afternoon, Coco plays with a little ball. The ball is green. Coco runs around the house after the ball. It is very funny.'],
+['Mi vecino tiene un perro. El perro se llama Max. Max es grande y negro. Coco no tiene miedo de Max. ¡Max tiene miedo de Coco!','My neighbor has a dog. The dog is called Max. Max is big and black. Coco is not afraid of Max. Max is afraid of Coco!'],
+['Por la noche, leo un libro en la cama. Coco duerme a mi lado. Es mi mejor amigo.','At night, I read a book in bed. Coco sleeps next to me. He is my best friend.']],
+q:[
+['¿De qué color es Coco?','Naranja y blanco','Negro','Gris y blanco','Marrón','«Coco es naranja y blanco.»'],
+['¿Por qué Coco es un poco gordo?','Porque come mucho','Porque es viejo','Porque no juega','Porque está enfermo','«…es un poco gordo porque come mucho.»'],
+['¿Cuántos años tiene Coco?','Seis','Cuatro','Ocho','Dos','«Coco tiene seis años.»'],
+['¿Qué mira Coco por la ventana?','Los pájaros','El perro','La lluvia','Los coches','«Mira los pájaros en el jardín.»'],
+['¿Qué le gusta comer a Coco?','El pescado','El pollo','La leche','El pan','«A Coco le gusta el pescado.»'],
+['¿Dónde está Coco cuando llueve?','Debajo de la mesa','En el jardín','En la ventana','En la calle','«Está debajo de la mesa.»'],
+['¿De qué color es la pelota?','Verde','Roja','Azul','Amarilla','«La pelota es verde.»'],
+['¿Cómo se llama el perro del vecino?','Max','Coco','Toby','Chispa','«El perro se llama Max.»'],
+['¿Quién tiene miedo?','Max tiene miedo de Coco','Coco tiene miedo de Max','Teresa tiene miedo de Max','Nadie tiene miedo','«¡Max tiene miedo de Coco!»'],
+['¿Qué hace Teresa por la noche?','Lee un libro en la cama','Ve la televisión','Juega con Coco','Cocina pescado','«Por la noche, leo un libro en la cama.»']]},
+
+{t:'En la clase de español',e:'In Spanish class',v:'la clase=class|el lunes=Monday|la pizarra=board|el compañero=classmate|difícil=difficult|fácil=easy',
+p:[
+['Me llamo John. Soy de Canadá. Tengo cuarenta años. Estudio español en una escuela en Salamanca. La clase es de lunes a viernes, de nueve a una.','My name is John. I am from Canada. I am forty years old. I study Spanish at a school in Salamanca. Class is Monday to Friday, from nine to one.'],
+['En mi clase hay ocho estudiantes. Somos de muchos países: Japón, Alemania, Brasil, Italia y Canadá. Hablamos en español en la clase.','There are eight students in my class. We are from many countries: Japan, Germany, Brazil, Italy and Canada. We speak in Spanish in class.'],
+['Mi profesora se llama Marisa. Es de Salamanca. Es joven y muy simpática. Habla despacio y escribe mucho en la pizarra.','My teacher\'s name is Marisa. She is from Salamanca. She is young and very nice. She speaks slowly and writes a lot on the board.'],
+['Mi compañero se llama Kenji. Es de Japón. Kenji habla muy bien español. Yo no hablo muy bien, pero estudio todos los días.','My classmate\'s name is Kenji. He is from Japan. Kenji speaks Spanish very well. I do not speak very well, but I study every day.'],
+['Para mí, los números son fáciles. Los verbos son difíciles. ¡Hay muchos verbos en español!','For me, numbers are easy. Verbs are difficult. There are many verbs in Spanish!'],
+['A las once, tenemos un descanso de media hora. Vamos a un café cerca de la escuela. Yo bebo un café y como un bocadillo de queso.','At eleven, we have a half-hour break. We go to a café near the school. I drink a coffee and eat a cheese sandwich.'],
+['Por la tarde, camino por la ciudad. Salamanca es muy bonita. Hablo con las personas en las tiendas. Así practico mi español.','In the afternoon, I walk around the city. Salamanca is very pretty. I talk with people in the shops. That is how I practice my Spanish.']],
+q:[
+['¿De dónde es John?','De Canadá','De Japón','De Alemania','De Brasil','«Soy de Canadá.»'],
+['¿Dónde estudia español?','En Salamanca','En Madrid','En Canadá','En Japón','«Estudio español en una escuela en Salamanca.»'],
+['¿Cuántos estudiantes hay en la clase?','Ocho','Cinco','Diez','Doce','«En mi clase hay ocho estudiantes.»'],
+['¿Cómo se llama la profesora?','Marisa','Kenji','Ana','Laura','«Mi profesora se llama Marisa.»'],
+['¿Cómo habla la profesora?','Despacio','Muy rápido','En inglés','Poco','«Habla despacio…»'],
+['¿De dónde es Kenji?','De Japón','De Italia','De Canadá','De Salamanca','«Es de Japón.»'],
+['¿Qué es difícil para John?','Los verbos','Los números','Los colores','La pizarra','«Los verbos son difíciles.»'],
+['¿A qué hora es el descanso?','A las once','A las nueve','A la una','A las diez','«A las once, tenemos un descanso…»'],
+['¿Qué come John en el descanso?','Un bocadillo de queso','Una pizza','Fruta','Nada','«…como un bocadillo de queso.»'],
+['¿Cómo practica John su español por la tarde?','Habla con las personas en las tiendas','Lee libros','Ve películas','Escribe cartas','«Hablo con las personas en las tiendas.»']]}
+);
+
+PRE.push(
+{t:'El fin de semana',e:'The weekend',v:'el fin de semana=weekend|levantarse=to get up|tarde=late|la montaña=mountain|cansado=tired|la película=movie',
+p:[
+['Me llamo Carlos. Trabajo en una oficina de lunes a viernes. Me levanto a las seis y media. Trabajo mucho. Por eso, me gusta mucho el fin de semana.','My name is Carlos. I work in an office Monday to Friday. I get up at six thirty. I work a lot. That is why I really like the weekend.'],
+['El sábado, me levanto tarde, a las diez. Desayuno tranquilo en casa: café, pan y fruta. Después, leo el periódico en el balcón.','On Saturday, I get up late, at ten. I have a calm breakfast at home: coffee, bread and fruit. Then I read the newspaper on the balcony.'],
+['A las doce, voy al mercado con mi mujer, Lola. Compramos verduras, pescado y queso. Lola habla con todas las personas del mercado.','At twelve, I go to the market with my wife, Lola. We buy vegetables, fish and cheese. Lola talks with everybody at the market.'],
+['Por la tarde, visitamos a mis padres. Viven en un pueblo pequeño, a veinte minutos en coche. Mi madre siempre prepara una tarta de manzana.','In the afternoon, we visit my parents. They live in a small village, twenty minutes away by car. My mother always makes an apple cake.'],
+['El sábado por la noche, vamos al cine o cenamos con amigos. Me gustan las películas de acción. A Lola le gustan las comedias.','On Saturday night, we go to the movies or have dinner with friends. I like action movies. Lola likes comedies.'],
+['El domingo, vamos a la montaña. Caminamos tres o cuatro horas. Comemos bocadillos en el campo. El aire es limpio y no hay ruido.','On Sunday, we go to the mountains. We walk for three or four hours. We eat sandwiches in the countryside. The air is clean and there is no noise.'],
+['El domingo por la noche, estoy cansado, pero contento. Ceno poco y me acuesto pronto. El lunes, trabajo otra vez.','On Sunday night, I am tired but happy. I eat a light dinner and go to bed early. On Monday, I work again.']],
+q:[
+['¿Dónde trabaja Carlos?','En una oficina','En un mercado','En un cine','En una escuela','«Trabajo en una oficina de lunes a viernes.»'],
+['¿A qué hora se levanta Carlos el sábado?','A las diez','A las seis y media','A las ocho','A las doce','«El sábado, me levanto tarde, a las diez.»'],
+['¿Dónde lee el periódico?','En el balcón','En la cocina','En la cama','En el café','«…leo el periódico en el balcón.»'],
+['¿Cómo se llama su mujer?','Lola','Ana','Carmen','Elena','«…con mi mujer, Lola.»'],
+['¿Qué compran en el mercado?','Verduras, pescado y queso','Carne y pan','Fruta y leche','Ropa','«Compramos verduras, pescado y queso.»'],
+['¿Dónde viven los padres de Carlos?','En un pueblo pequeño','En la ciudad','En la montaña','En otro país','«Viven en un pueblo pequeño…»'],
+['¿Qué prepara siempre la madre?','Una tarta de manzana','Una paella','Un café','Bocadillos','«…siempre prepara una tarta de manzana.»'],
+['¿Qué películas le gustan a Lola?','Las comedias','Las de acción','Las de miedo','No le gusta el cine','«A Lola le gustan las comedias.»'],
+['¿Qué hacen el domingo?','Van a la montaña','Van al cine','Trabajan','Van al mercado','«El domingo, vamos a la montaña.»'],
+['¿Cómo está Carlos el domingo por la noche?','Cansado, pero contento','Triste','Enfermo','Nervioso','«…estoy cansado, pero contento.»']]},
+
+{t:'En la frutería',e:'At the fruit shop',v:'la frutería=fruit shop|un kilo=a kilo|cuánto cuesta=how much is it|maduro=ripe|el euro=euro|la bolsa=bag',
+p:[
+['Son las diez de la mañana. Rosa entra en la frutería de su barrio. La frutería es pequeña, pero tiene mucha fruta. El frutero se llama Manolo.','It is ten in the morning. Rosa goes into the fruit shop in her neighborhood. The fruit shop is small, but it has a lot of fruit. The fruit seller is called Manolo.'],
+['—Buenos días, Rosa. ¿Qué quieres hoy? —pregunta Manolo.','"Good morning, Rosa. What would you like today?" asks Manolo.'],
+['—Buenos días, Manolo. Quiero un kilo de manzanas, por favor. Manzanas rojas.','"Good morning, Manolo. I want a kilo of apples, please. Red apples."'],
+['Manolo pone las manzanas en una bolsa. Después, Rosa mira los plátanos. Son amarillos y están maduros. Rosa compra seis plátanos para sus hijos.','Manolo puts the apples in a bag. Then Rosa looks at the bananas. They are yellow and ripe. Rosa buys six bananas for her children.'],
+['—¿Tienes fresas? —pregunta Rosa.','"Do you have strawberries?" asks Rosa.'],
+['—Hoy no. Las fresas llegan el jueves. Pero tengo uvas muy buenas —dice Manolo. Rosa prueba una uva. Es dulce. Compra medio kilo.','"Not today. The strawberries arrive on Thursday. But I have very good grapes," says Manolo. Rosa tries a grape. It is sweet. She buys half a kilo.'],
+['—¿Cuánto es? —pregunta Rosa. —Son siete euros con cincuenta —dice Manolo. Rosa paga con un billete de diez euros. Manolo le da dos euros con cincuenta.','"How much is it?" asks Rosa. "That is seven euros fifty," says Manolo. Rosa pays with a ten-euro bill. Manolo gives her two euros fifty.'],
+['—Gracias, Manolo. Hasta el jueves. —Hasta el jueves, Rosa. ¡Las fresas son para ti!','"Thank you, Manolo. See you Thursday." "See you Thursday, Rosa. The strawberries are for you!"']],
+q:[
+['¿A qué hora entra Rosa en la frutería?','A las diez de la mañana','A las nueve','A las doce','A las cinco de la tarde','«Son las diez de la mañana.»'],
+['¿Cómo se llama el frutero?','Manolo','Carlos','Pedro','Luis','«El frutero se llama Manolo.»'],
+['¿Cuántas manzanas quiere Rosa?','Un kilo','Medio kilo','Dos kilos','Seis','«Quiero un kilo de manzanas…»'],
+['¿De qué color son las manzanas?','Rojas','Verdes','Amarillas','No lo dice','«Manzanas rojas.»'],
+['¿Para quién compra Rosa los plátanos?','Para sus hijos','Para ella','Para Manolo','Para su madre','«Rosa compra seis plátanos para sus hijos.»'],
+['¿Cuándo llegan las fresas?','El jueves','Hoy','El lunes','Mañana','«Las fresas llegan el jueves.»'],
+['¿Cómo es la uva?','Dulce','Ácida','Grande','Verde','«Es dulce.»'],
+['¿Cuánto cuesta todo?','Siete euros con cincuenta','Diez euros','Dos euros con cincuenta','Cinco euros','«Son siete euros con cincuenta.»'],
+['¿Con qué paga Rosa?','Con un billete de diez euros','Con tarjeta','Con monedas','No paga','«Rosa paga con un billete de diez euros.»'],
+['¿Cuándo vuelve Rosa a la frutería?','El jueves','Mañana','El sábado','La semana próxima','«Hasta el jueves.»']]},
+
+{t:'¿Qué tiempo hace?',e:'What is the weather like?',v:'hace calor=it is hot|hace frío=it is cold|llueve=it rains|nieva=it snows|el paraguas=umbrella|la estación=season',
+p:[
+['Me llamo Marta y vivo en Burgos, en el norte de España. En Burgos, el tiempo cambia mucho. Hay cuatro estaciones: primavera, verano, otoño e invierno.','My name is Marta and I live in Burgos, in the north of Spain. In Burgos, the weather changes a lot. There are four seasons: spring, summer, fall and winter.'],
+['En invierno, hace mucho frío. A veces nieva. Llevo un abrigo, una bufanda y guantes. Me gusta beber chocolate caliente en casa.','In winter, it is very cold. Sometimes it snows. I wear a coat, a scarf and gloves. I like to drink hot chocolate at home.'],
+['En primavera, llueve mucho. Siempre llevo un paraguas en el bolso. Pero también hay flores en los parques, y los días son más largos.','In spring, it rains a lot. I always carry an umbrella in my bag. But there are also flowers in the parks, and the days are longer.'],
+['En verano, hace calor, pero no mucho. Por la noche, hace fresco. En agosto, voy a la playa con mi familia. Nadamos en el mar y comemos helado.','In summer, it is hot, but not very. At night, it is cool. In August, I go to the beach with my family. We swim in the sea and eat ice cream.'],
+['En otoño, hace viento. Los árboles son amarillos, naranjas y rojos. Es mi estación favorita. Me gusta caminar por el parque y escuchar las hojas.','In fall, it is windy. The trees are yellow, orange and red. It is my favorite season. I like to walk in the park and listen to the leaves.'],
+['Mi hermano vive en Sevilla, en el sur. En Sevilla, hace mucho calor en verano: ¡cuarenta grados! En invierno, no hace frío.','My brother lives in Seville, in the south. In Seville, it is very hot in summer: forty degrees! In winter, it is not cold.'],
+['Hoy es lunes. Hace sol, pero hace frío. Voy a llevar mi abrigo y, por si acaso, mi paraguas.','Today is Monday. It is sunny, but it is cold. I am going to take my coat and, just in case, my umbrella.']],
+q:[
+['¿Dónde vive Marta?','En Burgos','En Sevilla','En Madrid','En Valencia','«…vivo en Burgos…»'],
+['¿Cuántas estaciones hay?','Cuatro','Dos','Tres','Cinco','«Hay cuatro estaciones…»'],
+['¿Qué tiempo hace en invierno en Burgos?','Mucho frío','Mucho calor','Mucho viento','Hace sol','«En invierno, hace mucho frío.»'],
+['¿Qué bebe Marta en invierno?','Chocolate caliente','Café','Té','Zumo','«Me gusta beber chocolate caliente en casa.»'],
+['¿Qué lleva siempre Marta en primavera?','Un paraguas','Un abrigo','Guantes','Un helado','«Siempre llevo un paraguas en el bolso.»'],
+['¿Adónde va Marta en agosto?','A la playa','A la montaña','A Sevilla','A Burgos','«En agosto, voy a la playa con mi familia.»'],
+['¿Cuál es la estación favorita de Marta?','El otoño','El verano','La primavera','El invierno','«Es mi estación favorita.» (el otoño)'],
+['¿De qué colores son los árboles en otoño?','Amarillos, naranjas y rojos','Verdes','Blancos','Marrones y negros','«Los árboles son amarillos, naranjas y rojos.»'],
+['¿Dónde vive el hermano de Marta?','En Sevilla','En Burgos','En el norte','En la playa','«Mi hermano vive en Sevilla…»'],
+['¿Qué tiempo hace hoy?','Hace sol, pero hace frío','Llueve','Nieva','Hace calor','«Hace sol, pero hace frío.»']]},
+
+{t:'Mi amigo Javi',e:'My friend Javi',v:'el amigo=friend|divertido=fun, funny|la guitarra=guitar|cantar=to sing|el barrio=neighborhood|los martes=on Tuesdays',
+p:[
+['Mi mejor amigo se llama Javi. Tiene treinta y dos años, como yo. Somos amigos desde el colegio. Vivimos en el mismo barrio, en Zaragoza.','My best friend is called Javi. He is thirty-two years old, like me. We have been friends since school. We live in the same neighborhood, in Zaragoza.'],
+['Javi es alto y delgado. Tiene el pelo largo y lleva gafas. Siempre lleva camisetas de grupos de música. Es muy divertido y habla mucho.','Javi is tall and thin. He has long hair and wears glasses. He always wears band T-shirts. He is very funny and talks a lot.'],
+['Javi es cocinero. Trabaja en un restaurante italiano. Cocina muy bien. Su plato favorito es la pasta con setas.','Javi is a cook. He works in an Italian restaurant. He cooks very well. His favorite dish is pasta with mushrooms.'],
+['A Javi le gusta mucho la música. Toca la guitarra y canta. Yo no canto bien, pero toco el piano un poco.','Javi really likes music. He plays the guitar and sings. I do not sing well, but I play the piano a little.'],
+['Los martes, Javi no trabaja. Por eso, los martes por la tarde jugamos al tenis en el parque. Javi juega mejor que yo, pero no siempre gana.','On Tuesdays, Javi does not work. That is why on Tuesday afternoons we play tennis in the park. Javi plays better than me, but he does not always win.'],
+['Después del tenis, vamos a un bar pequeño. Bebemos una cerveza y hablamos de música, de fútbol y de la vida.','After tennis, we go to a small bar. We drink a beer and talk about music, soccer and life.'],
+['Javi tiene un perro. Se llama Rock. ¡Claro! Cuando Javi viaja, yo cuido a Rock en mi casa.','Javi has a dog. His name is Rock. Of course! When Javi travels, I look after Rock at my house.']],
+q:[
+['¿Cuántos años tiene Javi?','Treinta y dos','Veintidós','Cuarenta','Treinta','«Tiene treinta y dos años…»'],
+['¿Desde cuándo son amigos?','Desde el colegio','Desde el trabajo','Desde hace un año','Desde la universidad','«Somos amigos desde el colegio.»'],
+['¿Dónde viven?','En Zaragoza','En Madrid','En Barcelona','En Bilbao','«…en el mismo barrio, en Zaragoza.»'],
+['¿Cómo es Javi?','Alto y delgado, con pelo largo','Bajo y con pelo corto','Alto y gordo','Bajo y rubio','«Javi es alto y delgado. Tiene el pelo largo…»'],
+['¿Qué trabajo tiene Javi?','Es cocinero','Es músico','Es profesor de tenis','Es camarero','«Javi es cocinero.»'],
+['¿Cuál es su plato favorito?','Pasta con setas','Pizza','Paella','Ensalada','«Su plato favorito es la pasta con setas.»'],
+['¿Qué instrumento toca Javi?','La guitarra','El piano','La batería','El violín','«Toca la guitarra y canta.»'],
+['¿Qué día no trabaja Javi?','El martes','El lunes','El domingo','El sábado','«Los martes, Javi no trabaja.»'],
+['¿Qué hacen los martes por la tarde?','Juegan al tenis','Cocinan','Tocan música','Van al cine','«…jugamos al tenis en el parque.»'],
+['¿Cómo se llama el perro de Javi?','Rock','Max','Coco','Toby','«Se llama Rock.»']]},
+
+{t:'El cumpleaños de Lucía',e:'Lucía\'s birthday',v:'el cumpleaños=birthday|la tarta=cake|el regalo=gift|las velas=candles|invitar=to invite|abrir=to open',
+p:[
+['Hoy es sábado, doce de mayo. Es el cumpleaños de Lucía. Lucía tiene siete años hoy. Está muy contenta.','Today is Saturday, May twelfth. It is Lucía\'s birthday. Lucía is seven years old today. She is very happy.'],
+['La fiesta es en el jardín de su casa, a las cinco de la tarde. Lucía invita a diez amigos de su clase. También vienen sus abuelos y su tía Ana.','The party is in the garden of her house, at five in the afternoon. Lucía invites ten friends from her class. Her grandparents and her aunt Ana are also coming.'],
+['En el jardín hay globos de muchos colores: rojos, azules, verdes y amarillos. En la mesa hay sándwiches, patatas fritas, fruta y zumo.','In the garden there are balloons of many colors: red, blue, green and yellow. On the table there are sandwiches, potato chips, fruit and juice.'],
+['Los niños juegan en el jardín. Corren, saltan y ríen. El perro de Lucía corre con los niños. El padre de Lucía pone música.','The children play in the garden. They run, jump and laugh. Lucía\'s dog runs with the children. Lucía\'s father puts on music.'],
+['A las seis, la madre de Lucía saca la tarta. Es una tarta de chocolate con siete velas. Todos cantan «Cumpleaños feliz». Lucía sopla las velas.','At six, Lucía\'s mother brings out the cake. It is a chocolate cake with seven candles. Everybody sings "Happy Birthday." Lucía blows out the candles.'],
+['Después, Lucía abre los regalos. Hay libros, un puzle, una muñeca y una bicicleta rosa. La bicicleta es de sus abuelos. ¡Es su regalo favorito!','Then Lucía opens the gifts. There are books, a puzzle, a doll and a pink bicycle. The bicycle is from her grandparents. It is her favorite gift!'],
+['A las ocho, los amigos vuelven a casa. Lucía está cansada, pero muy feliz. Esa noche, duerme con su muñeca nueva.','At eight, her friends go home. Lucía is tired, but very happy. That night, she sleeps with her new doll.']],
+q:[
+['¿Qué día es el cumpleaños de Lucía?','El doce de mayo','El siete de mayo','El doce de junio','El diez de mayo','«Hoy es sábado, doce de mayo.»'],
+['¿Cuántos años tiene Lucía hoy?','Siete','Seis','Ocho','Doce','«Lucía tiene siete años hoy.»'],
+['¿Dónde es la fiesta?','En el jardín de su casa','En un restaurante','En la escuela','En el parque','«La fiesta es en el jardín de su casa…»'],
+['¿A cuántos amigos invita Lucía?','A diez','A siete','A cinco','A doce','«Lucía invita a diez amigos de su clase.»'],
+['¿Qué hay en la mesa?','Sándwiches, patatas fritas, fruta y zumo','Pizza y refrescos','Solo la tarta','Pasta y agua','«…sándwiches, patatas fritas, fruta y zumo.»'],
+['¿Quién pone música?','El padre de Lucía','La madre de Lucía','La tía Ana','Los abuelos','«El padre de Lucía pone música.»'],
+['¿De qué es la tarta?','De chocolate','De fresa','De limón','De manzana','«Es una tarta de chocolate…»'],
+['¿Qué color es la bicicleta?','Rosa','Roja','Azul','Blanca','«…una bicicleta rosa.»'],
+['¿De quién es la bicicleta?','De sus abuelos','De sus padres','De la tía Ana','De sus amigos','«La bicicleta es de sus abuelos.»'],
+['¿Con qué duerme Lucía esa noche?','Con su muñeca nueva','Con su perro','Con un libro','Con el puzle','«…duerme con su muñeca nueva.»']]}
+);
+
+PRE.push(
+{t:'Un día en la playa',e:'A day at the beach',v:'la playa=beach|la arena=sand|nadar=to swim|la toalla=towel|el sol=sun|la ola=wave',
+p:[
+['Es julio y hace mucho calor. Hoy, la familia García va a la playa. Viven en Málaga, y la playa está a quince minutos de su casa.','It is July and it is very hot. Today, the García family is going to the beach. They live in Málaga, and the beach is fifteen minutes from their house.'],
+['Llegan a la playa a las diez. Hay poca gente. El agua es azul y la arena es blanca. Ponen las toallas y una sombrilla grande y verde.','They arrive at the beach at ten. There are few people. The water is blue and the sand is white. They put down their towels and a big green beach umbrella.'],
+['Los niños, Hugo y Clara, quieren nadar. El agua está un poco fría, pero los niños nadan y saltan las olas. Su padre nada con ellos.','The children, Hugo and Clara, want to swim. The water is a little cold, but the children swim and jump over the waves. Their father swims with them.'],
+['La madre lee un libro debajo de la sombrilla. No le gusta mucho el sol. Lleva un sombrero y gafas de sol.','The mother reads a book under the beach umbrella. She does not like the sun much. She wears a hat and sunglasses.'],
+['Después, Hugo y Clara hacen un castillo de arena. Es un castillo grande, con cuatro torres. Clara pone conchas en las torres.','Then Hugo and Clara make a sandcastle. It is a big castle, with four towers. Clara puts shells on the towers.'],
+['A las dos, comen en un restaurante en la playa. Comen pescado frito y ensalada. De postre, los niños toman un helado de fresa.','At two, they eat at a restaurant on the beach. They eat fried fish and salad. For dessert, the children have strawberry ice cream.'],
+['A las seis, la familia vuelve a casa. Los niños tienen arena en el pelo y en los pies. Están cansados, pero quieren volver mañana.','At six, the family goes back home. The children have sand in their hair and on their feet. They are tired, but they want to come back tomorrow.']],
+q:[
+['¿En qué mes es la historia?','En julio','En agosto','En junio','En mayo','«Es julio y hace mucho calor.»'],
+['¿Dónde vive la familia García?','En Málaga','En Valencia','En Barcelona','En Cádiz','«Viven en Málaga…»'],
+['¿A qué hora llegan a la playa?','A las diez','A las nueve','A las doce','A las dos','«Llegan a la playa a las diez.»'],
+['¿De qué color es la sombrilla?','Verde','Azul','Roja','Blanca','«…una sombrilla grande y verde.»'],
+['¿Cómo está el agua?','Un poco fría','Muy caliente','Sucia','Muy fría','«El agua está un poco fría…»'],
+['¿Qué hace la madre?','Lee un libro debajo de la sombrilla','Nada con los niños','Hace un castillo','Duerme','«La madre lee un libro debajo de la sombrilla.»'],
+['¿Cuántas torres tiene el castillo?','Cuatro','Dos','Tres','Cinco','«…con cuatro torres.»'],
+['¿Qué pone Clara en las torres?','Conchas','Flores','Piedras','Agua','«Clara pone conchas en las torres.»'],
+['¿Qué comen en el restaurante?','Pescado frito y ensalada','Pizza','Paella','Pollo','«Comen pescado frito y ensalada.»'],
+['¿Qué quieren los niños al final?','Volver mañana','Ir a casa pronto','Dormir en la playa','Comer más helado','«…quieren volver mañana.»']]},
+
+{t:'Mi ciudad',e:'My city',v:'la plaza=square|el río=river|el puente=bridge|el museo=museum|antiguo=old|cerca de=near',
+p:[
+['Me llamo Pablo y vivo en Toledo. Toledo es una ciudad antigua y pequeña. Está en el centro de España, a una hora de Madrid en coche.','My name is Pablo and I live in Toledo. Toledo is an old, small city. It is in the center of Spain, an hour from Madrid by car.'],
+['Toledo está en una colina. Un río, el Tajo, pasa alrededor de la ciudad. Hay varios puentes muy bonitos y muy viejos.','Toledo is on a hill. A river, the Tajo, goes around the city. There are several very pretty, very old bridges.'],
+['En el centro hay una plaza grande. Se llama Plaza de Zocodover. Allí hay cafés y tiendas. Los turistas compran espadas y dulces de mazapán.','In the center there is a big square. It is called Plaza de Zocodover. There are cafés and shops there. Tourists buy swords and marzipan sweets.'],
+['Las calles de Toledo son estrechas y tienen muchas cuestas. No es fácil conducir. Yo camino a todas partes.','The streets of Toledo are narrow and have many hills. It is not easy to drive. I walk everywhere.'],
+['En Toledo hay una catedral enorme y muchos museos. Mi museo favorito es el museo del Greco, un pintor famoso que vivió en Toledo.','In Toledo there is a huge cathedral and many museums. My favorite museum is the El Greco museum, a famous painter who lived in Toledo.'],
+['Yo trabajo en una librería cerca de la catedral. Vendo libros a personas de muchos países. Hablo español, inglés y un poco de francés.','I work in a bookstore near the cathedral. I sell books to people from many countries. I speak Spanish, English and a little French.'],
+['Por la noche, la ciudad es muy tranquila. Me gusta mirar las luces de Toledo desde el otro lado del río. Es mi vista favorita.','At night, the city is very calm. I like to look at the lights of Toledo from the other side of the river. It is my favorite view.']],
+q:[
+['¿Dónde vive Pablo?','En Toledo','En Madrid','En Sevilla','En Granada','«…vivo en Toledo.»'],
+['¿A qué distancia está Madrid?','A una hora en coche','A dos horas en tren','A diez minutos','A media hora a pie','«…a una hora de Madrid en coche.»'],
+['¿Cómo se llama el río?','El Tajo','El Ebro','El Duero','El Guadalquivir','«Un río, el Tajo, pasa alrededor de la ciudad.»'],
+['¿Cómo se llama la plaza grande?','Plaza de Zocodover','Plaza Mayor','Plaza de España','Plaza del Sol','«Se llama Plaza de Zocodover.»'],
+['¿Qué compran los turistas?','Espadas y dulces de mazapán','Ropa','Libros','Flores','«Los turistas compran espadas y dulces de mazapán.»'],
+['¿Cómo son las calles?','Estrechas y con muchas cuestas','Anchas y planas','Nuevas','Muy largas','«Las calles… son estrechas y tienen muchas cuestas.»'],
+['¿Cómo se mueve Pablo por la ciudad?','Camina','En coche','En autobús','En bicicleta','«Yo camino a todas partes.»'],
+['¿Cuál es su museo favorito?','El museo del Greco','El museo de la catedral','El museo del Prado','No tiene','«Mi museo favorito es el museo del Greco…»'],
+['¿Dónde trabaja Pablo?','En una librería','En un museo','En un café','En una tienda de espadas','«…trabajo en una librería cerca de la catedral.»'],
+['¿Qué le gusta mirar por la noche?','Las luces de Toledo desde el otro lado del río','La televisión','Las estrellas','Los turistas','«…mirar las luces de Toledo desde el otro lado del río.»']]},
+
+{t:'¿Qué ropa llevo?',e:'What should I wear?',v:'la ropa=clothes|la falda=skirt|los pantalones=pants|los zapatos=shoes|el vestido=dress|elegante=elegant',
+p:[
+['Hoy es viernes. Esta noche, Inés tiene una cena con sus compañeros de trabajo en un restaurante elegante. Son las siete. La cena es a las nueve.','Today is Friday. Tonight, Inés has a dinner with her coworkers at an elegant restaurant. It is seven o\'clock. The dinner is at nine.'],
+['Inés abre el armario. Tiene mucha ropa, pero no sabe qué llevar. Primero mira un vestido negro. Es bonito, pero es un poco viejo.','Inés opens the closet. She has a lot of clothes, but she does not know what to wear. First she looks at a black dress. It is pretty, but it is a bit old.'],
+['Después, mira una falda roja y una blusa blanca. Le gusta la falda, pero la blusa es pequeña. No es cómoda.','Then she looks at a red skirt and a white blouse. She likes the skirt, but the blouse is small. It is not comfortable.'],
+['Inés llama a su hermana, Eva. —Eva, ¿qué ropa llevo esta noche? —Lleva los pantalones azules y la camisa verde. Es elegante y cómodo —dice Eva.','Inés calls her sister, Eva. "Eva, what should I wear tonight?" "Wear the blue pants and the green shirt. It is elegant and comfortable," says Eva.'],
+['Inés se pone los pantalones azules y la camisa verde. Se mira en el espejo. ¡Le gusta mucho! Eva tiene razón.','Inés puts on the blue pants and the green shirt. She looks at herself in the mirror. She likes it a lot! Eva is right.'],
+['Ahora, los zapatos. Inés tiene zapatos negros con tacón alto, pero el restaurante está lejos del metro. Lleva unos zapatos negros sin tacón.','Now, the shoes. Inés has black high-heeled shoes, but the restaurant is far from the subway. She wears black flat shoes.'],
+['A las nueve menos cuarto, Inés sale de casa. Hace frío, así que lleva también su abrigo gris. Está lista y contenta.','At a quarter to nine, Inés leaves home. It is cold, so she also wears her gray coat. She is ready and happy.']],
+q:[
+['¿Qué día es?','Viernes','Sábado','Jueves','Domingo','«Hoy es viernes.»'],
+['¿Con quién cena Inés?','Con sus compañeros de trabajo','Con su familia','Con su hermana','Con su novio','«…una cena con sus compañeros de trabajo…»'],
+['¿A qué hora es la cena?','A las nueve','A las siete','A las ocho','A las diez','«La cena es a las nueve.»'],
+['¿Qué problema tiene el vestido negro?','Es un poco viejo','Es pequeño','Es feo','Es rojo','«Es bonito, pero es un poco viejo.»'],
+['¿Qué problema tiene la blusa blanca?','Es pequeña y no es cómoda','Es vieja','Es fea','Está sucia','«…la blusa es pequeña. No es cómoda.»'],
+['¿A quién llama Inés?','A su hermana Eva','A su madre','A una compañera','A su amiga Rosa','«Inés llama a su hermana, Eva.»'],
+['¿Qué ropa lleva Inés al final?','Pantalones azules y camisa verde','El vestido negro','La falda roja y la blusa blanca','Pantalones negros','«Inés se pone los pantalones azules y la camisa verde.»'],
+['¿Por qué no lleva zapatos de tacón alto?','Porque el restaurante está lejos del metro','Porque son viejos','Porque son rojos','Porque llueve','«…el restaurante está lejos del metro.»'],
+['¿A qué hora sale de casa?','A las nueve menos cuarto','A las nueve','A las ocho','A las siete','«A las nueve menos cuarto, Inés sale de casa.»'],
+['¿De qué color es el abrigo?','Gris','Negro','Azul','Rojo','«…lleva también su abrigo gris.»']]},
+
+{t:'El perro del abuelo',e:'Grandpa\'s dog',v:'el abuelo=grandfather|pasear=to walk (a dog)|viejo=old|el bastón=walking stick|la plaza=square|esperar=to wait',
+p:[
+['Mi abuelo se llama Julián. Tiene ochenta años. Vive solo en un piso cerca de mi casa. Bueno, no vive solo: vive con su perro, Lobo.','My grandfather\'s name is Julián. He is eighty years old. He lives alone in an apartment near my house. Well, he does not live alone: he lives with his dog, Lobo.'],
+['Lobo es un perro viejo, como mi abuelo. Tiene doce años. Es gris y tiene las orejas largas. Es muy tranquilo y muy bueno.','Lobo is an old dog, like my grandfather. He is twelve years old. He is gray and has long ears. He is very calm and very good.'],
+['Todas las mañanas, mi abuelo y Lobo salen a pasear. Mi abuelo camina despacio con su bastón. Lobo camina despacio también. Nunca tienen prisa.','Every morning, my grandfather and Lobo go out for a walk. My grandfather walks slowly with his walking stick. Lobo walks slowly too. They are never in a hurry.'],
+['Primero van a la panadería. Mi abuelo compra una barra de pan. La panadera siempre le da una galleta a Lobo.','First they go to the bakery. My grandfather buys a loaf of bread. The baker always gives Lobo a cookie.'],
+['Después, van a la plaza. Mi abuelo se sienta en un banco y habla con sus amigos. Lobo duerme a sus pies. Los niños de la plaza acarician a Lobo.','Then they go to the square. My grandfather sits on a bench and talks with his friends. Lobo sleeps at his feet. The children in the square pet Lobo.'],
+['Los miércoles, yo visito a mi abuelo después del trabajo. Hacemos la cena juntos. Lobo espera en la cocina porque quiere comida.','On Wednesdays, I visit my grandfather after work. We make dinner together. Lobo waits in the kitchen because he wants food.'],
+['Mi abuelo dice: «Lobo es mi mejor compañero». Yo creo que Lobo piensa lo mismo de mi abuelo.','My grandfather says, "Lobo is my best companion." I think Lobo thinks the same about my grandfather.']],
+q:[
+['¿Cuántos años tiene el abuelo?','Ochenta','Setenta','Noventa','Doce','«Tiene ochenta años.»'],
+['¿Con quién vive el abuelo?','Con su perro, Lobo','Con su mujer','Con su nieto','Solo, sin animales','«…vive con su perro, Lobo.»'],
+['¿Cuántos años tiene Lobo?','Doce','Diez','Ocho','Quince','«Tiene doce años.»'],
+['¿Cómo es Lobo?','Gris, con las orejas largas','Negro y pequeño','Blanco y grande','Marrón y nervioso','«Es gris y tiene las orejas largas.»'],
+['¿Cómo camina el abuelo?','Despacio, con su bastón','Muy rápido','En bicicleta','Con su nieto','«Mi abuelo camina despacio con su bastón.»'],
+['¿Adónde van primero?','A la panadería','A la plaza','Al parque','Al mercado','«Primero van a la panadería.»'],
+['¿Qué le da la panadera a Lobo?','Una galleta','Pan','Agua','Una pelota','«La panadera siempre le da una galleta a Lobo.»'],
+['¿Qué hace Lobo en la plaza?','Duerme a los pies del abuelo','Corre con los niños','Juega con otros perros','Come','«Lobo duerme a sus pies.»'],
+['¿Qué día visita el narrador a su abuelo?','Los miércoles','Los domingos','Los lunes','Todos los días','«Los miércoles, yo visito a mi abuelo…»'],
+['¿Por qué espera Lobo en la cocina?','Porque quiere comida','Porque tiene frío','Porque está cansado','Porque quiere salir','«…porque quiere comida.»']]},
+
+{t:'En el café',e:'At the café',v:'el camarero=waiter|la cuenta=the bill|un cortado=espresso with a little milk|la tostada=toast|la propina=tip|la mesa=table',
+p:[
+['Son las nueve de la mañana. Miguel entra en el Café Central. Es un café pequeño y antiguo, con mesas de madera. Miguel va allí todos los días antes del trabajo.','It is nine in the morning. Miguel goes into the Café Central. It is a small, old café with wooden tables. Miguel goes there every day before work.'],
+['Miguel se sienta en su mesa favorita, al lado de la ventana. El camarero, Rafa, llega con una sonrisa. —Buenos días, Miguel. ¿Lo de siempre?','Miguel sits at his favorite table, next to the window. The waiter, Rafa, arrives with a smile. "Good morning, Miguel. The usual?"'],
+['—Sí, por favor. Un cortado y una tostada con tomate —dice Miguel. Rafa va a la barra. En el café hay música suave y huele a pan.','"Yes, please. A cortado and toast with tomato," says Miguel. Rafa goes to the bar. In the café there is soft music and it smells like bread.'],
+['Hoy, en la mesa de al lado, hay una mujer con un mapa. Es turista. Mira el mapa y no entiende nada. Miguel le pregunta: —¿Necesita ayuda?','Today, at the next table, there is a woman with a map. She is a tourist. She looks at the map and does not understand anything. Miguel asks her, "Do you need help?"'],
+['La mujer se llama Anne. Es de Francia. Habla un poco de español. Busca el museo de arte. Miguel le explica: —Está cerca. Cinco minutos a pie. Todo recto y a la derecha.','The woman\'s name is Anne. She is from France. She speaks a little Spanish. She is looking for the art museum. Miguel explains, "It is close. Five minutes on foot. Straight ahead and to the right."'],
+['Anne está muy contenta. —¡Muchas gracias! —dice. Rafa trae el cortado y la tostada. También trae un café para Anne. Es un regalo de la casa.','Anne is very happy. "Thank you very much!" she says. Rafa brings the cortado and the toast. He also brings a coffee for Anne. It is on the house.'],
+['A las nueve y media, Miguel pide la cuenta. Son dos euros con ochenta. Paga tres euros y deja la propina. —Hasta mañana, Rafa. —Hasta mañana, Miguel.','At nine thirty, Miguel asks for the bill. It is two euros eighty. He pays three euros and leaves the tip. "See you tomorrow, Rafa." "See you tomorrow, Miguel."']],
+q:[
+['¿A qué hora entra Miguel en el café?','A las nueve','A las ocho','A las diez','A las nueve y media','«Son las nueve de la mañana.»'],
+['¿Cómo es el Café Central?','Pequeño y antiguo, con mesas de madera','Grande y moderno','Nuevo y caro','Al lado de la playa','«Es un café pequeño y antiguo, con mesas de madera.»'],
+['¿Dónde está la mesa favorita de Miguel?','Al lado de la ventana','En la terraza','Cerca de la puerta','En la barra','«…su mesa favorita, al lado de la ventana.»'],
+['¿Cómo se llama el camarero?','Rafa','Miguel','Pablo','Luis','«El camarero, Rafa, llega con una sonrisa.»'],
+['¿Qué pide Miguel?','Un cortado y una tostada con tomate','Un té y un croissant','Un zumo y churros','Un café solo','«Un cortado y una tostada con tomate.»'],
+['¿De dónde es la turista?','De Francia','De Italia','De Alemania','De Inglaterra','«Es de Francia.»'],
+['¿Qué busca Anne?','El museo de arte','La estación','Un hotel','La catedral','«Busca el museo de arte.»'],
+['¿A qué distancia está el museo?','A cinco minutos a pie','A media hora','A diez minutos en autobús','Muy lejos','«Cinco minutos a pie.»'],
+['¿Qué trae Rafa para Anne?','Un café, regalo de la casa','La cuenta','Un mapa','Una tostada','«También trae un café para Anne. Es un regalo de la casa.»'],
+['¿Cuánto cuesta el desayuno de Miguel?','Dos euros con ochenta','Tres euros','Dos euros','Cuatro euros','«Son dos euros con ochenta.»']]}
+);
+
+PRE.push(
+{t:'Un día de trabajo',e:'A workday',v:'la enfermera=nurse|el hospital=hospital|el turno=shift|los pacientes=patients|la ducha=shower|el descanso=break',
+p:[
+['Me llamo Raquel. Soy enfermera. Trabajo en un hospital grande en Bilbao. Esta semana, trabajo en el turno de mañana, de siete a tres.','My name is Raquel. I am a nurse. I work in a big hospital in Bilbao. This week, I am working the morning shift, from seven to three.'],
+['Me levanto a las cinco y media. Me ducho, me visto y bebo un café rápido. A las seis y media, tomo el metro. El hospital está a veinte minutos.','I get up at five thirty. I shower, get dressed and drink a quick coffee. At six thirty, I take the subway. The hospital is twenty minutes away.'],
+['Trabajo en la planta cuatro, con personas mayores. Tengo diez pacientes. Hablo con ellos, les doy las medicinas y escucho sus problemas.','I work on the fourth floor, with older people. I have ten patients. I talk with them, give them their medicine and listen to their problems.'],
+['Mi paciente favorito se llama don Ramón. Tiene noventa años. Siempre me cuenta chistes. Sus chistes son malos, pero yo me río mucho.','My favorite patient is called Don Ramón. He is ninety years old. He always tells me jokes. His jokes are bad, but I laugh a lot.'],
+['A las diez y media, tengo un descanso. Voy a la cafetería del hospital con mi compañera Begoña. Comemos un bocadillo y hablamos.','At ten thirty, I have a break. I go to the hospital cafeteria with my coworker Begoña. We eat a sandwich and talk.'],
+['El trabajo es difícil. Camino mucho y estoy de pie todo el día. Pero me gusta ayudar a las personas.','The work is hard. I walk a lot and I am on my feet all day. But I like to help people.'],
+['A las tres, vuelvo a casa. Como, duermo una hora y después paseo por el río. Por la noche, veo una serie y me acuesto a las diez.','At three, I go back home. I eat, sleep for an hour and then walk by the river. At night, I watch a series and go to bed at ten.']],
+q:[
+['¿Qué trabajo tiene Raquel?','Es enfermera','Es médica','Es profesora','Es camarera','«Soy enfermera.»'],
+['¿En qué ciudad trabaja?','En Bilbao','En Madrid','En Sevilla','En Valencia','«…un hospital grande en Bilbao.»'],
+['¿Cuál es su horario esta semana?','De siete a tres','De nueve a cinco','De tres a once','De noche','«…de siete a tres.»'],
+['¿A qué hora se levanta?','A las cinco y media','A las seis y media','A las siete','A las cinco','«Me levanto a las cinco y media.»'],
+['¿Cómo va al hospital?','En metro','En coche','A pie','En autobús','«…tomo el metro.»'],
+['¿Cuántos pacientes tiene?','Diez','Cuatro','Veinte','Noventa','«Tengo diez pacientes.»'],
+['¿Cuántos años tiene don Ramón?','Noventa','Ochenta','Setenta','Cien','«Tiene noventa años.»'],
+['¿Cómo son los chistes de don Ramón?','Malos, pero Raquel se ríe mucho','Muy buenos','Tristes','Largos','«Sus chistes son malos, pero yo me río mucho.»'],
+['¿Con quién va Raquel a la cafetería?','Con su compañera Begoña','Con don Ramón','Sola','Con su madre','«…con mi compañera Begoña.»'],
+['¿A qué hora se acuesta?','A las diez','A las once','A las nueve','A las doce','«…me acuesto a las diez.»']]},
+
+{t:'Los animales de la granja',e:'The farm animals',v:'la granja=farm|la vaca=cow|la gallina=hen|el huevo=egg|el caballo=horse|la oveja=sheep',
+p:[
+['Mis tíos tienen una granja en Galicia, en el norte de España. Todos los veranos, mi hermano y yo pasamos dos semanas allí. Nos encanta.','My aunt and uncle have a farm in Galicia, in the north of Spain. Every summer, my brother and I spend two weeks there. We love it.'],
+['La granja es verde y grande. Hay una casa de piedra, un río pequeño y muchos animales. No hay mucho ruido. Solo se escuchan los animales.','The farm is green and big. There is a stone house, a small river and many animals. There is not much noise. You only hear the animals.'],
+['Hay cinco vacas. Son blancas y negras. Cada mañana, mi tío Manuel saca la leche de las vacas. La leche es fresca y muy buena.','There are five cows. They are black and white. Every morning, my uncle Manuel milks the cows. The milk is fresh and very good.'],
+['También hay veinte gallinas. Mi trabajo es buscar los huevos. Algunos días encuentro quince huevos. Mi tía Rosa hace tortilla con ellos.','There are also twenty hens. My job is to look for the eggs. Some days I find fifteen eggs. My aunt Rosa makes omelet with them.'],
+['Hay un caballo marrón. Se llama Trueno. Es grande, pero muy tranquilo. Mi hermano monta a caballo con mi tío por el campo.','There is a brown horse. His name is Trueno. He is big, but very calm. My brother rides the horse with my uncle in the countryside.'],
+['Las ovejas viven en el campo, cerca del río. Hay muchas: ¡más de treinta! El perro de la granja, Lúa, cuida las ovejas.','The sheep live in the field, near the river. There are many: more than thirty! The farm dog, Lúa, looks after the sheep.'],
+['En la granja, nos acostamos pronto y nos levantamos con el sol. Al final de las dos semanas, siempre estamos tristes. ¡No queremos volver a la ciudad!','On the farm, we go to bed early and get up with the sun. At the end of the two weeks, we are always sad. We do not want to go back to the city!']],
+q:[
+['¿Dónde está la granja?','En Galicia','En Andalucía','En Madrid','En Valencia','«…una granja en Galicia…»'],
+['¿Cuánto tiempo pasan allí?','Dos semanas','Un mes','Un fin de semana','Todo el verano','«…pasamos dos semanas allí.»'],
+['¿De qué es la casa?','De piedra','De madera','De ladrillo','No lo dice','«Hay una casa de piedra…»'],
+['¿Cuántas vacas hay?','Cinco','Veinte','Treinta','Diez','«Hay cinco vacas.»'],
+['¿De qué color son las vacas?','Blancas y negras','Marrones','Negras','Blancas','«Son blancas y negras.»'],
+['¿Cuál es el trabajo del narrador en la granja?','Buscar los huevos','Sacar la leche','Montar a caballo','Cuidar las ovejas','«Mi trabajo es buscar los huevos.»'],
+['¿Qué hace la tía Rosa con los huevos?','Tortilla','Una tarta','Los vende','Los come crudos','«Mi tía Rosa hace tortilla con ellos.»'],
+['¿Cómo se llama el caballo?','Trueno','Lúa','Manuel','Rayo','«Se llama Trueno.»'],
+['¿Cuántas ovejas hay?','Más de treinta','Cinco','Veinte','Quince','«¡más de treinta!»'],
+['¿Quién cuida las ovejas?','El perro Lúa','El tío Manuel','El hermano','La tía Rosa','«El perro de la granja, Lúa, cuida las ovejas.»']]},
+
+{t:'La noche',e:'Night',v:'la luna=moon|las estrellas=stars|el pijama=pajamas|cansado=tired|el silencio=silence|soñar=to dream',
+p:[
+['Son las nueve de la noche. En la casa de la familia Ruiz, es la hora de cenar. Hoy cenan sopa de verduras y pescado. Daniel, el hijo pequeño, no quiere la sopa.','It is nine at night. In the Ruiz family\'s house, it is dinner time. Today they are having vegetable soup and fish. Daniel, the youngest son, does not want the soup.'],
+['—Daniel, la sopa es buena para ti —dice su madre. Daniel come un poco de sopa. Después, come todo el pescado. Le gusta mucho el pescado.','"Daniel, the soup is good for you," says his mother. Daniel eats a little soup. Then he eats all the fish. He really likes fish.'],
+['Después de cenar, Daniel se lava los dientes y se pone el pijama. Su pijama es azul, con estrellas amarillas. Es su pijama favorito.','After dinner, Daniel brushes his teeth and puts on his pajamas. His pajamas are blue, with yellow stars. They are his favorite pajamas.'],
+['Daniel mira por la ventana de su habitación. Hoy hay luna llena. La luna es grande y blanca. En el cielo hay muchas estrellas.','Daniel looks out of his bedroom window. Today there is a full moon. The moon is big and white. In the sky there are many stars.'],
+['Su padre entra en la habitación con un libro. Cada noche, lee un cuento a Daniel. Hoy el cuento es de un niño que viaja a la luna en un barco.','His father comes into the room with a book. Every night, he reads Daniel a story. Today the story is about a boy who travels to the moon in a boat.'],
+['Daniel escucha el cuento con los ojos abiertos. Después, sus ojos se cierran poco a poco. La casa está en silencio. Solo se escucha el gato en la cocina.','Daniel listens to the story with his eyes open. Then his eyes close little by little. The house is silent. You can only hear the cat in the kitchen.'],
+['Su padre apaga la luz y dice: «Buenas noches, Daniel». Pero Daniel ya está dormido. Esta noche, sueña con un barco, la luna y las estrellas.','His father turns off the light and says, "Good night, Daniel." But Daniel is already asleep. Tonight, he dreams about a boat, the moon and the stars.']],
+q:[
+['¿A qué hora es la cena?','A las nueve de la noche','A las ocho','A las diez','A las siete','«Son las nueve de la noche… es la hora de cenar.»'],
+['¿Qué cenan hoy?','Sopa de verduras y pescado','Pizza','Pollo con patatas','Tortilla','«Hoy cenan sopa de verduras y pescado.»'],
+['¿Qué no quiere comer Daniel?','La sopa','El pescado','El pan','La fruta','«…no quiere la sopa.»'],
+['¿Qué le gusta mucho a Daniel?','El pescado','La sopa','Las verduras','La leche','«Le gusta mucho el pescado.»'],
+['¿Cómo es el pijama de Daniel?','Azul, con estrellas amarillas','Rojo, con lunas','Verde','Blanco, con barcos','«Su pijama es azul, con estrellas amarillas.»'],
+['¿Cómo está la luna hoy?','Llena, grande y blanca','No hay luna','Pequeña y amarilla','Detrás de las nubes','«Hoy hay luna llena. La luna es grande y blanca.»'],
+['¿Quién lee el cuento?','Su padre','Su madre','Daniel','Su hermano','«Su padre entra en la habitación con un libro.»'],
+['¿De qué trata el cuento de hoy?','De un niño que viaja a la luna en un barco','De un gato','De un dragón','De las estrellas del mar','«…un niño que viaja a la luna en un barco.»'],
+['¿Qué se escucha en la casa?','El gato en la cocina','La televisión','La lluvia','A su madre','«Solo se escucha el gato en la cocina.»'],
+['¿Con qué sueña Daniel?','Con un barco, la luna y las estrellas','Con el pescado','Con su gato','Con la escuela','«…sueña con un barco, la luna y las estrellas.»']]},
+
+{t:'El autobús número siete',e:'The number seven bus',v:'la parada=bus stop|el conductor=driver|el asiento=seat|bajar=to get off|subir=to get on|olvidar=to forget',
+p:[
+['Todos los días, Sara toma el autobús número siete para ir a la universidad. La parada está enfrente de su casa. El autobús pasa a las ocho y diez.','Every day, Sara takes the number seven bus to go to the university. The stop is across from her house. The bus comes at ten past eight.'],
+['El conductor se llama Felipe. Es un hombre mayor y muy amable. Siempre dice «buenos días» a todos. Sara se sienta en el asiento de la ventana, al fondo.','The driver\'s name is Felipe. He is an older man and very kind. He always says "good morning" to everyone. Sara sits in the window seat, at the back.'],
+['En el autobús, Sara escucha música o lee. El viaje dura veinticinco minutos. Hay mucha gente: estudiantes, trabajadores y personas mayores.','On the bus, Sara listens to music or reads. The trip takes twenty-five minutes. There are many people: students, workers and older people.'],
+['Hoy, Sara está muy cansada. Estudia para un examen y duerme poco. En el autobús, cierra los ojos y se duerme.','Today, Sara is very tired. She is studying for an exam and sleeps little. On the bus, she closes her eyes and falls asleep.'],
+['Cuando abre los ojos, el autobús está vacío. ¡Es la última parada! La universidad está lejos. Sara está muy nerviosa. Su examen es a las nueve.','When she opens her eyes, the bus is empty. It is the last stop! The university is far away. Sara is very nervous. Her exam is at nine.'],
+['Felipe la mira y sonríe. —Tranquila. El autobús vuelve ahora. En quince minutos estás en la universidad —dice. Sara respira.','Felipe looks at her and smiles. "Relax. The bus is going back now. In fifteen minutes you will be at the university," he says. Sara breathes.'],
+['Sara llega a la universidad a las nueve menos cinco. Corre a la clase y hace el examen. Por la tarde, compra un café para Felipe.','Sara arrives at the university at five to nine. She runs to the classroom and takes the exam. In the afternoon, she buys a coffee for Felipe.']],
+q:[
+['¿Para qué toma Sara el autobús?','Para ir a la universidad','Para ir al trabajo','Para ir al centro','Para visitar a su abuela','«…para ir a la universidad.»'],
+['¿Dónde está la parada?','Enfrente de su casa','Lejos de su casa','En la universidad','Al lado del parque','«La parada está enfrente de su casa.»'],
+['¿A qué hora pasa el autobús?','A las ocho y diez','A las ocho','A las nueve','A las siete y media','«El autobús pasa a las ocho y diez.»'],
+['¿Cómo es el conductor?','Mayor y muy amable','Joven y serio','Antipático','Nuevo','«Es un hombre mayor y muy amable.»'],
+['¿Cuánto dura el viaje?','Veinticinco minutos','Quince minutos','Una hora','Diez minutos','«El viaje dura veinticinco minutos.»'],
+['¿Por qué está cansada Sara hoy?','Estudia para un examen y duerme poco','Trabaja de noche','Está enferma','Fue a una fiesta','«Estudia para un examen y duerme poco.»'],
+['¿Qué pasa en el autobús?','Sara se duerme','Sara pierde su bolso','El autobús se rompe','Sara habla con una amiga','«…cierra los ojos y se duerme.»'],
+['¿Dónde está el autobús cuando Sara abre los ojos?','En la última parada','En la universidad','En su casa','En el centro','«¡Es la última parada!»'],
+['¿A qué hora llega Sara a la universidad?','A las nueve menos cinco','A las nueve y cuarto','A las ocho y media','A las diez','«…a las nueve menos cinco.»'],
+['¿Qué hace Sara por la tarde?','Compra un café para Felipe','Duerme','Estudia','Va al cine','«Por la tarde, compra un café para Felipe.»']]},
+
+{t:'La paella del domingo',e:'Sunday paella',v:'el arroz=rice|el pollo=chicken|la sartén=pan|cocinar=to cook|la receta=recipe|delicioso=delicious',
+p:[
+['En mi familia, el domingo es el día de la paella. Toda la familia come en casa de mis padres, en Alicante. Somos doce personas.','In my family, Sunday is paella day. The whole family eats at my parents\' house, in Alicante. There are twelve of us.'],
+['Mi padre cocina la paella. Es su receta y no le gusta recibir ayuda. Usa una sartén muy grande, especial para paella. ¡Tiene casi un metro!','My father cooks the paella. It is his recipe and he does not like to get help. He uses a very big pan, special for paella. It is almost one meter wide!'],
+['La paella de mi padre tiene arroz, pollo, conejo, judías verdes, tomate y azafrán. El azafrán da el color amarillo al arroz.','My father\'s paella has rice, chicken, rabbit, green beans, tomato and saffron. The saffron gives the rice its yellow color.'],
+['Mi padre cocina en el patio, con fuego de leña. Empieza a las doce. Mientras cocina, bebe un vaso de vino y habla con mis tíos.','My father cooks on the patio, over a wood fire. He starts at twelve. While he cooks, he drinks a glass of wine and talks with my uncles.'],
+['Mi madre prepara una ensalada grande. Mis primos ponen la mesa en el patio. Los niños juegan con la pelota.','My mother makes a big salad. My cousins set the table on the patio. The children play with the ball.'],
+['A las dos, la paella está lista. Todos se sientan a la mesa. Mi padre pone la sartén en el centro. Comemos directamente de la sartén, con cucharas de madera.','At two, the paella is ready. Everyone sits at the table. My father puts the pan in the center. We eat right from the pan, with wooden spoons.'],
+['La paella está deliciosa, como siempre. Después, tomamos fruta y café. Hablamos y reímos hasta las seis. Es mi día favorito de la semana.','The paella is delicious, as always. Afterward, we have fruit and coffee. We talk and laugh until six. It is my favorite day of the week.']],
+q:[
+['¿Qué día comen paella?','El domingo','El sábado','El viernes','Todos los días','«…el domingo es el día de la paella.»'],
+['¿Dónde viven los padres?','En Alicante','En Valencia','En Madrid','En Barcelona','«…en casa de mis padres, en Alicante.»'],
+['¿Cuántas personas comen?','Doce','Diez','Seis','Veinte','«Somos doce personas.»'],
+['¿Quién cocina la paella?','El padre','La madre','Los tíos','Los primos','«Mi padre cocina la paella.»'],
+['¿Qué tamaño tiene la sartén?','Casi un metro','Pequeña','Medio metro','Dos metros','«¡Tiene casi un metro!»'],
+['¿Qué da el color amarillo al arroz?','El azafrán','El tomate','El pollo','El aceite','«El azafrán da el color amarillo al arroz.»'],
+['¿Dónde cocina el padre?','En el patio, con fuego de leña','En la cocina','En un restaurante','En la playa','«Mi padre cocina en el patio, con fuego de leña.»'],
+['¿Qué prepara la madre?','Una ensalada grande','El postre','La paella','El café','«Mi madre prepara una ensalada grande.»'],
+['¿Cómo comen la paella?','Directamente de la sartén, con cucharas de madera','En platos, con tenedor','Con las manos','En el salón','«Comemos directamente de la sartén, con cucharas de madera.»'],
+['¿Hasta qué hora están juntos?','Hasta las seis','Hasta las dos','Hasta las ocho','Hasta la noche','«Hablamos y reímos hasta las seis.»']]}
+);
+
+A1.push(
+{t:'El perro de Marta',e:'Marta\'s dog',v:'el perro=dog|el parque=park|la pelota=ball|cansado=tired|el vecino=neighbor|feliz=happy',
+p:[
+['Marta tiene treinta años y vive en una casa pequeña en Sevilla. La casa tiene un jardín con muchas flores rojas y amarillas. Marta trabaja en una biblioteca. Le gustan mucho los libros, el café y su perro, Toby.','Marta is thirty and lives in a small house in Seville. The house has a garden with lots of red and yellow flowers. Marta works in a library. She really likes books, coffee and her dog, Toby.'],
+['Toby es un perro grande y marrón. Tiene cinco años. Es muy simpático, pero también es un poco perezoso. Por la mañana, Toby duerme en el sofá. No le gusta levantarse temprano.','Toby is a big brown dog. He is five years old. He is very friendly, but also a little lazy. In the morning, Toby sleeps on the sofa. He does not like to get up early.'],
+['Todos los días, Marta se levanta a las siete. Primero, bebe un café con leche. Después, come pan con tomate y aceite. A las ocho, Marta y Toby salen de casa y caminan al parque. El parque está cerca, a diez minutos de la casa.','Every day, Marta gets up at seven. First, she drinks a coffee with milk. Then she eats bread with tomato and oil. At eight, Marta and Toby leave the house and walk to the park. The park is close, ten minutes from the house.'],
+['En el parque, Toby corre detrás de una pelota azul. Marta tira la pelota y Toby la busca. Es su juego favorito. Hay otros perros en el parque, pero Toby solo quiere su pelota.','In the park, Toby runs after a blue ball. Marta throws the ball and Toby goes to get it. It is his favorite game. There are other dogs in the park, but Toby only wants his ball.'],
+['Un día, Toby no encuentra la pelota. Busca debajo de los árboles, detrás de los bancos y cerca del lago. Marta también busca, pero no ve la pelota. Toby está triste y se sienta en la hierba.','One day, Toby cannot find the ball. He looks under the trees, behind the benches and near the lake. Marta looks too, but she does not see the ball. Toby is sad and sits down on the grass.'],
+['Entonces llega un niño con su padre. El niño se llama Pablo y tiene siete años. Pablo tiene la pelota azul en la mano. «¿Es tu pelota?», pregunta Pablo. «Sí, es la pelota de Toby. ¡Muchas gracias!», dice Marta.','Then a boy arrives with his father. The boy\'s name is Pablo and he is seven years old. Pablo has the blue ball in his hand. "Is this your ball?" asks Pablo. "Yes, it is Toby\'s ball. Thank you very much!" says Marta.'],
+['Pablo y su padre son los nuevos vecinos de Marta. Viven en la casa blanca, al lado de la casa de Marta. Pablo quiere jugar con Toby. Toby está muy feliz: ahora tiene su pelota y un amigo nuevo.','Pablo and his father are Marta\'s new neighbors. They live in the white house, next to Marta\'s house. Pablo wants to play with Toby. Toby is very happy: now he has his ball and a new friend.'],
+['Por la tarde, Marta vuelve del trabajo a las seis. Toby espera en la puerta. Pablo viene a jugar en el jardín. Por la noche, Toby está muy cansado y duerme en el sofá otra vez.','In the afternoon, Marta comes home from work at six. Toby waits at the door. Pablo comes over to play in the garden. At night, Toby is very tired and sleeps on the sofa again.']],
+q:[
+['¿Dónde vive Marta?','En Sevilla','En Madrid','En Barcelona','En Valencia','«Marta… vive en una casa pequeña en Sevilla.»'],
+['¿Dónde trabaja Marta?','En una biblioteca','En un café','En una escuela','En un parque','«Marta trabaja en una biblioteca.»'],
+['¿Cómo es Toby?','Grande y marrón','Pequeño y blanco','Pequeño y negro','Grande y gris','«Toby es un perro grande y marrón.»'],
+['¿Qué hace Toby por la mañana?','Duerme en el sofá','Corre en el jardín','Come pan','Espera en la puerta','«Por la mañana, Toby duerme en el sofá.»'],
+['¿Qué desayuna Marta?','Café con leche y pan con tomate','Té y fruta','Zumo y galletas','Café solo y nada más','Bebe café con leche y come pan con tomate y aceite.'],
+['¿A qué distancia está el parque?','A diez minutos','A cinco minutos','A media hora','A una hora','«El parque está cerca, a diez minutos de la casa.»'],
+['¿De qué color es la pelota de Toby?','Azul','Roja','Amarilla','Verde','Toby corre detrás de «una pelota azul».'],
+['¿Quién encuentra la pelota?','Un niño llamado Pablo','Marta','Otro perro','El padre de Marta','Pablo llega «con la pelota azul en la mano».'],
+['¿Quiénes son Pablo y su padre?','Los nuevos vecinos de Marta','Los compañeros de trabajo de Marta','Los hermanos de Marta','Unos turistas','«Pablo y su padre son los nuevos vecinos de Marta.»'],
+['¿A qué hora vuelve Marta del trabajo?','A las seis','A las cuatro','A las cinco','A las ocho','«Marta vuelve del trabajo a las seis.»']]}
+);
+
+A1.push(
+{t:'El nuevo trabajo de Luis',e:'Luis\'s new job',v:'el jefe=boss|el compañero=coworker|nervioso=nervous|la reunión=meeting|el ascensor=elevator|enseñar=to show, teach',
+p:[
+['Hoy es lunes y es un día importante para Luis. Empieza un trabajo nuevo en una empresa de diseño en Barcelona. Luis tiene veintiocho años y es diseñador gráfico. Está contento, pero también un poco nervioso.','Today is Monday and it is an important day for Luis. He is starting a new job at a design company in Barcelona. Luis is twenty-eight and he is a graphic designer. He is happy, but also a little nervous.'],
+['Luis se levanta a las seis y media. Se ducha, se pone una camisa blanca y unos pantalones grises y desayuna un café con una tostada. No tiene mucha hambre porque está nervioso.','Luis gets up at six thirty. He showers, puts on a white shirt and gray pants and has coffee with toast for breakfast. He is not very hungry because he is nervous.'],
+['La oficina está en el centro, en un edificio alto y moderno. Luis llega a las ocho y media, media hora antes. Toma el ascensor hasta el piso nueve. Allí lo espera su jefa, Montse.','The office is downtown, in a tall, modern building. Luis arrives at eight thirty, half an hour early. He takes the elevator to the ninth floor. His boss, Montse, is waiting for him there.'],
+['Montse es simpática y habla muy rápido. Le enseña la oficina: la cocina, las salas de reuniones y su mesa, al lado de una ventana grande. Desde la ventana, Luis ve el mar.','Montse is friendly and talks very fast. She shows him the office: the kitchen, the meeting rooms and his desk, next to a big window. From the window, Luis can see the sea.'],
+['Después, Luis conoce a sus compañeros. Hay doce personas en el equipo. Su compañero de mesa se llama Jordi. Jordi es de Barcelona, tiene una barba larga y le gusta mucho el café. Le explica a Luis cómo funciona el ordenador y los programas.','Then Luis meets his coworkers. There are twelve people on the team. His desk mate is called Jordi. Jordi is from Barcelona, has a long beard and really likes coffee. He explains to Luis how the computer and the programs work.'],
+['A las once hay una reunión. El equipo habla de un proyecto nuevo: un cartel para un festival de música. Montse pregunta a Luis su opinión. Luis tiene una idea con colores fuertes y a todos les gusta.','At eleven there is a meeting. The team talks about a new project: a poster for a music festival. Montse asks Luis for his opinion. Luis has an idea with bold colors and everyone likes it.'],
+['A las dos, Luis y Jordi comen en un restaurante pequeño cerca de la oficina. El menú del día cuesta doce euros. Luis come sopa, pollo con patatas y un flan.','At two, Luis and Jordi eat at a small restaurant near the office. The menu of the day costs twelve euros. Luis has soup, chicken with potatoes and a flan.'],
+['Por la tarde, Luis trabaja en el cartel. A las seis, vuelve a casa en metro. Llama a su madre y le dice: «Mamá, me gusta mucho mi trabajo nuevo». Ya no está nervioso.','In the afternoon, Luis works on the poster. At six, he goes home by subway. He calls his mother and tells her, "Mom, I really like my new job." He is not nervous anymore.']],
+q:[
+['¿Por qué es un día importante para Luis?','Empieza un trabajo nuevo','Es su cumpleaños','Tiene un examen','Se muda de casa','«Empieza un trabajo nuevo…»'],
+['¿Qué profesión tiene Luis?','Diseñador gráfico','Profesor','Médico','Cocinero','«…es diseñador gráfico.»'],
+['¿Por qué no tiene mucha hambre?','Porque está nervioso','Porque ya comió','Porque está enfermo','Porque no tiene tiempo','«No tiene mucha hambre porque está nervioso.»'],
+['¿A qué hora llega a la oficina?','A las ocho y media','A las nueve','A las seis y media','A las once','«Luis llega a las ocho y media, media hora antes.»'],
+['¿En qué piso está la oficina?','En el piso nueve','En el piso dos','En el piso doce','En la planta baja','«…hasta el piso nueve.»'],
+['¿Qué ve Luis desde la ventana?','El mar','Un parque','La montaña','Otro edificio','«Desde la ventana, Luis ve el mar.»'],
+['¿Cómo es Jordi?','Tiene una barba larga y le gusta el café','Es bajo y rubio','Es muy serio','Es el jefe','«…tiene una barba larga y le gusta mucho el café.»'],
+['¿De qué trata el proyecto nuevo?','Un cartel para un festival de música','Una página web','Un libro','Un anuncio de coches','«…un cartel para un festival de música.»'],
+['¿Cuánto cuesta el menú del día?','Doce euros','Diez euros','Quince euros','Ocho euros','«El menú del día cuesta doce euros.»'],
+['¿A quién llama Luis por la tarde?','A su madre','A Jordi','A Montse','A su novia','«Llama a su madre…»']]},
+
+{t:'El gato perdido',e:'The lost cat',v:'perdido=lost|buscar=to look for|el cartel=poster, sign|el tejado=roof|preocupado=worried|la recompensa=reward',
+p:[
+['Elena vive en un piso pequeño en Granada con su gato, Bigotes. Bigotes es gris, tiene los ojos verdes y es muy curioso. Le gusta mirar por la ventana y dormir al sol en el balcón.','Elena lives in a small apartment in Granada with her cat, Bigotes. Bigotes is gray, has green eyes and is very curious. He likes to look out the window and sleep in the sun on the balcony.'],
+['Un martes por la mañana, Elena se levanta y llama a Bigotes para darle de comer. Bigotes no viene. Elena busca en la cocina, debajo de la cama y dentro del armario. No está en ninguna parte.','One Tuesday morning, Elena gets up and calls Bigotes to feed him. Bigotes does not come. Elena looks in the kitchen, under the bed and inside the closet. He is nowhere.'],
+['Entonces Elena ve que la ventana del balcón está abierta. ¡Bigotes está en la calle! Elena está muy preocupada. Su piso está en el tercer piso y Bigotes nunca sale de casa.','Then Elena sees that the balcony window is open. Bigotes is outside! Elena is very worried. Her apartment is on the third floor and Bigotes never goes outside.'],
+['Elena baja a la calle y pregunta a los vecinos. La señora del quiosco no ve al gato. El panadero tampoco. Un niño dice que ve un gato gris en el parque, pero es otro gato, más gordo.','Elena goes down to the street and asks the neighbors. The lady at the newsstand has not seen the cat. The baker has not either. A boy says he sees a gray cat in the park, but it is another cat, a fatter one.'],
+['Por la tarde, Elena hace carteles con una foto de Bigotes y su número de teléfono. Escribe: «Gato perdido. Se llama Bigotes. Recompensa». Pone los carteles en las calles del barrio.','In the afternoon, Elena makes posters with a photo of Bigotes and her phone number. She writes, "Lost cat. His name is Bigotes. Reward." She puts the posters up on the streets of the neighborhood.'],
+['Esa noche, Elena no duerme bien. Deja la ventana abierta y un plato de comida en el balcón. Escucha cada ruido, pero Bigotes no vuelve.','That night, Elena does not sleep well. She leaves the window open and a plate of food on the balcony. She listens to every noise, but Bigotes does not come back.'],
+['A las siete de la mañana, suena el teléfono. Es su vecino del cuarto piso, el señor Ortega. «Elena, hay un gato gris en mi tejado. ¿Es tu gato?». Elena sube corriendo.','At seven in the morning, the phone rings. It is her neighbor on the fourth floor, Mr. Ortega. "Elena, there is a gray cat on my roof. Is it your cat?" Elena runs upstairs.'],
+['¡Es Bigotes! Está sucio, tiene hambre y está un poco asustado, pero está bien. Elena lo abraza muy fuerte. El señor Ortega no quiere la recompensa, pero acepta una tarta de chocolate. Desde ese día, Elena cierra siempre la ventana.','It is Bigotes! He is dirty, hungry and a little scared, but he is fine. Elena hugs him very tightly. Mr. Ortega does not want the reward, but he accepts a chocolate cake. From that day on, Elena always closes the window.']],
+q:[
+['¿Dónde vive Elena?','En Granada','En Sevilla','En Madrid','En Córdoba','«Elena vive en un piso pequeño en Granada…»'],
+['¿Cómo es Bigotes?','Gris, con los ojos verdes','Negro, con los ojos azules','Blanco y gordo','Naranja','«Bigotes es gris, tiene los ojos verdes…»'],
+['¿Qué día desaparece Bigotes?','Un martes','Un lunes','Un sábado','Un domingo','«Un martes por la mañana…»'],
+['¿Por dónde sale el gato?','Por la ventana del balcón','Por la puerta','Por la cocina','Por el tejado','«…la ventana del balcón está abierta.»'],
+['¿En qué piso vive Elena?','En el tercero','En el primero','En el cuarto','En el quinto','«Su piso está en el tercer piso…»'],
+['¿Qué dice el niño?','Que ve un gato gris en el parque','Que tiene el gato','Que el gato está en el tejado','Que no sabe nada','«…ve un gato gris en el parque, pero es otro gato…»'],
+['¿Qué pone Elena en los carteles?','Una foto, su teléfono y «recompensa»','Solo el nombre del gato','Su dirección','Un dibujo del gato','«…una foto de Bigotes y su número de teléfono… Recompensa.»'],
+['¿Qué deja Elena en el balcón por la noche?','Un plato de comida','Una luz','Un juguete','Agua','«…un plato de comida en el balcón.»'],
+['¿Dónde está Bigotes?','En el tejado del señor Ortega','En el parque','En la panadería','En el quiosco','«…hay un gato gris en mi tejado.»'],
+['¿Qué acepta el señor Ortega?','Una tarta de chocolate','La recompensa en dinero','Un gato','Nada','«…acepta una tarta de chocolate.»']]},
+
+{t:'La receta de la abuela',e:'Grandma\'s recipe',v:'la tortilla=Spanish omelet|pelar=to peel|la cebolla=onion|freír=to fry|dar la vuelta=to flip|el secreto=secret',
+p:[
+['Daniel tiene treinta y cinco años y vive solo en Madrid. Su plato favorito es la tortilla de patatas de su abuela, Pilar. Pero su abuela vive en un pueblo de Extremadura, muy lejos de Madrid.','Daniel is thirty-five and lives alone in Madrid. His favorite dish is his grandmother Pilar\'s potato omelet. But his grandmother lives in a village in Extremadura, very far from Madrid.'],
+['Este sábado, Daniel quiere hacer la tortilla en casa para unos amigos. Por eso, llama a su abuela por videollamada. La abuela está muy contenta. «Vamos a cocinar juntos», dice.','This Saturday, Daniel wants to make the omelet at home for some friends. So he calls his grandmother on a video call. His grandmother is very happy. "We are going to cook together," she says.'],
+['Primero, Daniel necesita los ingredientes: seis huevos, cuatro patatas grandes, una cebolla, aceite de oliva y sal. La abuela dice que la cebolla es importante. «Sin cebolla, no es mi tortilla», explica.','First, Daniel needs the ingredients: six eggs, four large potatoes, an onion, olive oil and salt. His grandmother says the onion is important. "Without onion, it is not my omelet," she explains.'],
+['Daniel pela las patatas y las corta en trozos pequeños y finos. También corta la cebolla. Llora un poco por la cebolla y su abuela se ríe. Después, fríe las patatas y la cebolla en mucho aceite, a fuego lento, durante veinte minutos.','Daniel peels the potatoes and cuts them into small, thin pieces. He also cuts the onion. He cries a little because of the onion and his grandmother laughs. Then he fries the potatoes and onion in a lot of oil, over low heat, for twenty minutes.'],
+['Mientras tanto, bate los huevos en un bol grande con un poco de sal. Cuando las patatas están blandas, las saca del aceite y las mezcla con los huevos. «Ahora, espera cinco minutos», dice la abuela. «Ese es mi secreto».','Meanwhile, he beats the eggs in a big bowl with a little salt. When the potatoes are soft, he takes them out of the oil and mixes them with the eggs. "Now, wait five minutes," says his grandmother. "That is my secret."'],
+['Después, Daniel pone la mezcla en la sartén con un poco de aceite. Llega el momento difícil: dar la vuelta a la tortilla. Daniel usa un plato grande. Está muy nervioso. ¡Uno, dos, tres!','Then Daniel puts the mixture in the pan with a little oil. The hard moment comes: flipping the omelet. Daniel uses a big plate. He is very nervous. One, two, three!'],
+['La tortilla está en el plato, un poco rota, pero entera. Daniel la pone otra vez en la sartén dos minutos más. Su abuela aplaude desde la pantalla.','The omelet is on the plate, a little broken, but whole. Daniel puts it back in the pan for two more minutes. His grandmother claps from the screen.'],
+['Por la noche, sus amigos comen la tortilla y dicen que está buenísima. Daniel manda una foto a su abuela. Ella responde con un mensaje: «Ahora la receta es tuya también».','At night, his friends eat the omelet and say it is delicious. Daniel sends a photo to his grandmother. She replies with a message: "Now the recipe is yours too."']],
+q:[
+['¿Dónde vive la abuela de Daniel?','En un pueblo de Extremadura','En Madrid','En Sevilla','Con Daniel','«…vive en un pueblo de Extremadura…»'],
+['¿Cómo habla Daniel con su abuela?','Por videollamada','Por carta','En persona','Por mensaje de texto','«…llama a su abuela por videollamada.»'],
+['¿Para quién hace Daniel la tortilla?','Para unos amigos','Para su abuela','Para su novia','Para él solo','«…hacer la tortilla en casa para unos amigos.»'],
+['¿Cuántos huevos necesita?','Seis','Cuatro','Ocho','Diez','«…seis huevos…»'],
+['Según la abuela, ¿qué ingrediente es importante?','La cebolla','La sal','El pimiento','El queso','«Sin cebolla, no es mi tortilla.»'],
+['¿Por qué llora Daniel un poco?','Por la cebolla','Porque está triste','Porque se quema','Porque la tortilla se rompe','«Llora un poco por la cebolla…»'],
+['¿Cuánto tiempo fríe las patatas?','Veinte minutos','Cinco minutos','Una hora','Dos minutos','«…durante veinte minutos.»'],
+['¿Cuál es el secreto de la abuela?','Esperar cinco minutos después de mezclar','Usar mucha sal','Freír muy rápido','No usar huevos','«Ahora, espera cinco minutos… Ese es mi secreto.»'],
+['¿Cómo queda la tortilla al darle la vuelta?','Un poco rota, pero entera','Perfecta','En el suelo','Quemada','«…un poco rota, pero entera.»'],
+['¿Qué escribe la abuela al final?','«Ahora la receta es tuya también»','«Está fea»','«Ven a visitarme»','«Necesita más sal»','«Ahora la receta es tuya también.»']]},
+
+{t:'Un domingo de lluvia',e:'A rainy Sunday',v:'la lluvia=rain|el plan=plan|el juego de mesa=board game|aburrido=bored|la manta=blanket|el álbum de fotos=photo album',
+p:[
+['La familia Moreno tiene un plan para el domingo: una excursión al campo con comida, bicicletas y una pelota. Los niños, Iván y Nerea, están muy emocionados. El sábado por la noche preparan las mochilas.','The Moreno family has a plan for Sunday: a trip to the countryside with food, bikes and a ball. The children, Iván and Nerea, are very excited. On Saturday night they pack their backpacks.'],
+['Pero el domingo por la mañana, llueve mucho. El cielo está gris y hace viento. El padre mira por la ventana y dice: «Lo siento, chicos. Hoy no vamos al campo».','But on Sunday morning, it is raining hard. The sky is gray and it is windy. The father looks out the window and says, "Sorry, kids. We are not going to the countryside today."'],
+['Iván y Nerea están tristes. «¿Y ahora qué hacemos? Estar en casa es aburrido», dice Nerea. Tiene nueve años y no le gusta estar quieta. Iván, de doce años, solo quiere jugar con el móvil.','Iván and Nerea are sad. "So what do we do now? Staying home is boring," says Nerea. She is nine and does not like to sit still. Iván, who is twelve, just wants to play on his phone.'],
+['La madre tiene una idea. «Vamos a hacer el picnic aquí, en el salón», dice. Pone una manta grande en el suelo y todos traen la comida de las mochilas: bocadillos, fruta, galletas y zumo.','The mother has an idea. "We are going to have the picnic here, in the living room," she says. She puts a big blanket on the floor and everyone brings the food from the backpacks: sandwiches, fruit, cookies and juice.'],
+['Después de comer, el padre saca un juego de mesa antiguo del armario. Es un juego de preguntas. Juegan todos juntos durante dos horas. Nerea gana dos veces y el padre no gana nunca. Todos se ríen mucho.','After eating, the father takes an old board game out of the closet. It is a trivia game. They all play together for two hours. Nerea wins twice and the father never wins. Everyone laughs a lot.'],
+['Por la tarde, la abuela llama por teléfono. Vive en el piso de abajo. «¿Por qué no venís a mi casa? Tengo chocolate caliente», dice. Toda la familia baja a su casa.','In the afternoon, their grandmother calls. She lives in the apartment downstairs. "Why don\'t you come to my place? I have hot chocolate," she says. The whole family goes down to her place.'],
+['La abuela saca un álbum de fotos viejo. Hay fotos del padre cuando era niño, con el pelo largo y una bicicleta roja. Los niños no paran de reír. Iván deja el móvil en la mesa y hace muchas preguntas.','Their grandmother takes out an old photo album. There are photos of their father as a child, with long hair and a red bicycle. The children cannot stop laughing. Iván leaves his phone on the table and asks lots of questions.'],
+['Por la noche, Nerea dice: «Hoy es un día muy bonito». Su madre sonríe. Fuera, todavía llueve, pero dentro de casa nadie está aburrido.','At night, Nerea says, "Today is a really nice day." Her mother smiles. Outside, it is still raining, but inside the house nobody is bored.']],
+q:[
+['¿Cuál es el plan de la familia para el domingo?','Una excursión al campo','Ir a la playa','Visitar un museo','Ir al cine','«…una excursión al campo…»'],
+['¿Qué tiempo hace el domingo?','Llueve mucho y hace viento','Hace sol','Nieva','Hace calor','«…llueve mucho. El cielo está gris y hace viento.»'],
+['¿Cuántos años tiene Nerea?','Nueve','Doce','Siete','Diez','«Tiene nueve años…»'],
+['¿Qué quiere hacer Iván?','Jugar con el móvil','Jugar al fútbol','Dormir','Leer','«…solo quiere jugar con el móvil.»'],
+['¿Cuál es la idea de la madre?','Hacer el picnic en el salón','Ir al cine','Ir al campo con paraguas','Cocinar una tarta','«Vamos a hacer el picnic aquí, en el salón.»'],
+['¿Qué tipo de juego sacan?','Un juego de preguntas','Un juego de cartas','Un videojuego','Un puzle','«Es un juego de preguntas.»'],
+['¿Quién no gana nunca?','El padre','Nerea','Iván','La madre','«…el padre no gana nunca.»'],
+['¿Dónde vive la abuela?','En el piso de abajo','En otra ciudad','En el campo','Con ellos','«Vive en el piso de abajo.»'],
+['¿Qué tiene la abuela?','Chocolate caliente','Una tarta','Pizza','Helado','«Tengo chocolate caliente.»'],
+['¿Qué hay en las fotos del padre?','El padre de niño, con pelo largo y una bicicleta roja','El padre en su boda','La abuela joven','Los niños de bebés','«…con el pelo largo y una bicicleta roja.»']]},
+
+{t:'En el restaurante',e:'At the restaurant',v:'la reserva=reservation|el plato=dish, course|de primero=as a first course|el postre=dessert|equivocarse=to make a mistake|celebrar=to celebrate',
+p:[
+['Hoy, Andrés y Beatriz celebran su aniversario. Llevan diez años casados. Andrés tiene una reserva en un restaurante muy famoso de San Sebastián, en el norte de España, para las nueve de la noche.','Today, Andrés and Beatriz are celebrating their anniversary. They have been married for ten years. Andrés has a reservation at a very famous restaurant in San Sebastián, in the north of Spain, for nine at night.'],
+['El restaurante es elegante, con luces suaves y flores en todas las mesas. Un camarero joven los lleva a una mesa al lado de la ventana. Desde allí, ven la playa y el mar.','The restaurant is elegant, with soft lights and flowers on every table. A young waiter takes them to a table next to the window. From there, they can see the beach and the sea.'],
+['El camarero trae la carta. Hay muchos platos de pescado y marisco. Beatriz pide de primero una sopa de pescado. Andrés pide una ensalada con queso de cabra.','The waiter brings the menu. There are many fish and seafood dishes. Beatriz orders fish soup as a first course. Andrés orders a salad with goat cheese.'],
+['De segundo, Beatriz quiere merluza con salsa verde, un plato típico del País Vasco. Andrés pide carne, pero el camarero dice que no hay carne esta noche. Andrés pide merluza también.','For the main course, Beatriz wants hake in green sauce, a typical dish of the Basque Country. Andrés orders meat, but the waiter says there is no meat tonight. Andrés orders hake too.'],
+['Mientras esperan, hablan de su boda, de sus viajes y de sus dos hijos, que hoy están con los abuelos. Beatriz recuerda su primera cita: fue en una pizzería pequeña y muy barata.','While they wait, they talk about their wedding, their trips and their two children, who are with their grandparents today. Beatriz remembers their first date: it was at a small, very cheap pizzeria.'],
+['La comida llega. ¡Pero hay un problema! El camarero trae dos platos de carne. Andrés mira a Beatriz y se ríe. El camarero está muy rojo. «Perdón, perdón. Me he equivocado de mesa», dice.','The food arrives. But there is a problem! The waiter brings two plates of meat. Andrés looks at Beatriz and laughs. The waiter is very red. "Sorry, sorry. I got the wrong table," he says.'],
+['Cinco minutos después, llega la merluza. Está deliciosa. De postre, toman una tarta de queso, la especialidad de la casa. El camarero trae también dos copas de cava. «Para el aniversario», dice. Es un regalo.','Five minutes later, the hake arrives. It is delicious. For dessert, they have cheesecake, the house specialty. The waiter also brings two glasses of cava. "For the anniversary," he says. It is on the house.'],
+['Al final, pagan la cuenta y salen a pasear por la playa. Hace fresco y la luna está llena. Beatriz dice: «Es la mejor cena de mi vida. Bueno, después de la pizzería».','At the end, they pay the bill and go for a walk on the beach. It is cool and the moon is full. Beatriz says, "It is the best dinner of my life. Well, after the pizzeria."']],
+q:[
+['¿Qué celebran Andrés y Beatriz?','Su aniversario','Un cumpleaños','Un trabajo nuevo','La Navidad','«…celebran su aniversario.»'],
+['¿Cuántos años llevan casados?','Diez','Cinco','Quince','Veinte','«Llevan diez años casados.»'],
+['¿En qué ciudad está el restaurante?','En San Sebastián','En Bilbao','En Madrid','En Barcelona','«…un restaurante muy famoso de San Sebastián…»'],
+['¿Qué ven desde la mesa?','La playa y el mar','La montaña','La cocina','Una plaza','«…ven la playa y el mar.»'],
+['¿Qué pide Beatriz de primero?','Una sopa de pescado','Una ensalada','Merluza','Carne','«Beatriz pide de primero una sopa de pescado.»'],
+['¿Por qué Andrés no come carne?','Porque no hay carne esta noche','Porque no le gusta','Porque es caro','Porque es vegetariano','«…el camarero dice que no hay carne esta noche.»'],
+['¿Dónde están sus hijos?','Con los abuelos','En casa solos','En el restaurante','En la escuela','«…sus dos hijos, que hoy están con los abuelos.»'],
+['¿Dónde fue su primera cita?','En una pizzería pequeña y barata','En este restaurante','En la playa','En un cine','«…fue en una pizzería pequeña y muy barata.»'],
+['¿Qué error comete el camarero?','Trae dos platos de carne de otra mesa','Trae la cuenta antes','Rompe una copa','Olvida el postre','«El camarero trae dos platos de carne… Me he equivocado de mesa.»'],
+['¿Qué regalo les hace el camarero?','Dos copas de cava','Una tarta','Flores','La cena gratis','«…trae también dos copas de cava… Es un regalo.»']]}
+);
+
+A1.push(
+{t:'La bicicleta roja',e:'The red bicycle',v:'la bicicleta=bicycle|aprender=to learn|caerse=to fall down|el casco=helmet|el equilibrio=balance|valiente=brave',
+p:[
+['Carmen tiene cincuenta y dos años y vive en Ámsterdam desde hace un mes. Trabaja para una empresa española allí. Le gusta mucho la ciudad, pero tiene un problema: no sabe montar en bicicleta.','Carmen is fifty-two and has been living in Amsterdam for a month. She works there for a Spanish company. She really likes the city, but she has a problem: she does not know how to ride a bike.'],
+['En Ámsterdam, todo el mundo va en bicicleta: los niños, los abuelos, los trabajadores con traje. Carmen va a pie o en tranvía, pero tarda mucho. Su compañera holandesa, Sanne, siempre le dice: «Tienes que aprender».','In Amsterdam, everybody rides a bike: children, grandparents, workers in suits. Carmen walks or takes the tram, but it takes her a long time. Her Dutch coworker, Sanne, always tells her, "You have to learn."'],
+['Un sábado, Carmen decide aprender. Va a una tienda y compra una bicicleta de segunda mano. Es roja, un poco vieja, y tiene una cesta delante. También compra un casco azul. Sanne promete ayudarla.','One Saturday, Carmen decides to learn. She goes to a shop and buys a secondhand bike. It is red, a little old, and has a basket in front. She also buys a blue helmet. Sanne promises to help her.'],
+['El domingo por la mañana, van a un parque grande y tranquilo. Hay poca gente. Sanne sujeta la bicicleta por detrás y Carmen empieza a pedalear. Es muy difícil. No tiene equilibrio y la bicicleta se mueve mucho.','On Sunday morning, they go to a big, quiet park. There are few people. Sanne holds the bike from behind and Carmen starts to pedal. It is very difficult. She has no balance and the bike wobbles a lot.'],
+['Carmen se cae dos veces. La primera vez, cae sobre la hierba y se ríe. La segunda vez, se hace daño en la rodilla. Quiere volver a casa. «Una vez más», dice Sanne. «Eres valiente».','Carmen falls down twice. The first time, she falls on the grass and laughs. The second time, she hurts her knee. She wants to go home. "One more time," says Sanne. "You are brave."'],
+['Carmen sube otra vez a la bicicleta. Mira hacia delante, no al suelo, como le dice Sanne. Pedalea más rápido. De repente, todo es más fácil. Carmen va sola por el camino. ¡Sanne no está detrás!','Carmen gets on the bike again. She looks ahead, not at the ground, as Sanne tells her. She pedals faster. Suddenly, everything is easier. Carmen is riding alone down the path. Sanne is not behind her!'],
+['Carmen grita de alegría. Da tres vueltas al parque. Unos niños la miran y aplauden. Carmen está muy orgullosa. Tiene la rodilla roja, pero no le importa.','Carmen shouts with joy. She rides around the park three times. Some children watch her and clap. Carmen is very proud. Her knee is red, but she does not care.'],
+['Ahora, Carmen va al trabajo en su bicicleta roja todos los días. Tarda quince minutos, no cuarenta. Por la tarde, en su cesta lleva flores, pan o fruta del mercado. Dice que es la mejor decisión del año.','Now Carmen rides her red bike to work every day. It takes her fifteen minutes, not forty. In the afternoon, she carries flowers, bread or fruit from the market in her basket. She says it is the best decision of the year.']],
+q:[
+['¿Desde cuándo vive Carmen en Ámsterdam?','Desde hace un mes','Desde hace un año','Desde hace diez años','Desde niña','«…vive en Ámsterdam desde hace un mes.»'],
+['¿Cuál es el problema de Carmen?','No sabe montar en bicicleta','No habla holandés','No tiene trabajo','No le gusta la ciudad','«…no sabe montar en bicicleta.»'],
+['¿Quién es Sanne?','Su compañera holandesa','Su hija','Su vecina española','Su profesora de holandés','«Su compañera holandesa, Sanne…»'],
+['¿Cómo es la bicicleta?','Roja, un poco vieja, con una cesta','Azul y nueva','Negra y rápida','Pequeña, sin cesta','«Es roja, un poco vieja, y tiene una cesta delante.»'],
+['¿De qué color es el casco?','Azul','Rojo','Blanco','Negro','«También compra un casco azul.»'],
+['¿Adónde van a practicar?','A un parque grande y tranquilo','A la calle','Al trabajo','A la playa','«…van a un parque grande y tranquilo.»'],
+['¿Cuántas veces se cae Carmen?','Dos veces','Una vez','Tres veces','Ninguna','«Carmen se cae dos veces.»'],
+['¿Qué consejo le da Sanne?','Mirar hacia delante, no al suelo','Ir muy despacio','Cerrar los ojos','No pedalear','«Mira hacia delante, no al suelo, como le dice Sanne.»'],
+['¿Cuántas vueltas da Carmen al parque?','Tres','Dos','Cinco','Una','«Da tres vueltas al parque.»'],
+['¿Cuánto tarda ahora en llegar al trabajo?','Quince minutos','Cuarenta minutos','Cinco minutos','Una hora','«Tarda quince minutos, no cuarenta.»']]},
+
+{t:'El concierto',e:'The concert',v:'la entrada=ticket|el escenario=stage|la cola=line|el grupo=band|cantar=to sing|la sorpresa=surprise',
+p:[
+['Sergio tiene diecinueve años y estudia en la universidad de Valencia. Su grupo favorito se llama Los Faros. Escucha sus canciones todos los días: en el autobús, en la biblioteca y en la ducha.','Sergio is nineteen and studies at the university in Valencia. His favorite band is called Los Faros. He listens to their songs every day: on the bus, in the library and in the shower.'],
+['Un día, ve en internet que Los Faros van a dar un concierto en Valencia en junio. Sergio quiere ir, pero las entradas cuestan sesenta euros. Sergio no tiene mucho dinero. Trabaja los fines de semana en una heladería.','One day, he sees online that Los Faros are going to give a concert in Valencia in June. Sergio wants to go, but the tickets cost sixty euros. Sergio does not have much money. He works on weekends at an ice cream shop.'],
+['Durante dos meses, Sergio ahorra. No va al cine, no compra ropa y come en casa. Por fin, en mayo, compra dos entradas: una para él y otra para su mejor amiga, Alba. Es una sorpresa para su cumpleaños.','For two months, Sergio saves. He does not go to the movies, does not buy clothes and eats at home. Finally, in May, he buys two tickets: one for him and one for his best friend, Alba. It is a surprise for her birthday.'],
+['Alba está muy contenta. A ella también le gustan mucho Los Faros. El día del concierto, llegan al estadio a las seis de la tarde. El concierto empieza a las nueve, pero ya hay una cola muy larga.','Alba is very happy. She also really likes Los Faros. On the day of the concert, they arrive at the stadium at six in the evening. The concert starts at nine, but there is already a very long line.'],
+['Mientras esperan, hablan con otras personas de la cola. Hay una familia de Murcia, dos chicas de Francia y un señor de setenta años con una camiseta del grupo. Todos cantan canciones juntos.','While they wait, they talk with other people in line. There is a family from Murcia, two girls from France and a seventy-year-old man with a band T-shirt. They all sing songs together.'],
+['A las nueve y diez, las luces se apagan. El público grita. Los Faros salen al escenario. La cantante, Marina, dice: «¡Buenas noches, Valencia!». La primera canción es la favorita de Sergio.','At ten past nine, the lights go out. The crowd shouts. Los Faros come out on stage. The singer, Marina, says, "Good evening, Valencia!" The first song is Sergio\'s favorite.'],
+['Durante dos horas, Sergio y Alba bailan y cantan sin parar. Al final, Marina pide a una persona del público subir al escenario para cantar con ella. Señala a... ¡Alba! Alba sube, muy nerviosa, y canta el estribillo con Marina.','For two hours, Sergio and Alba dance and sing nonstop. At the end, Marina asks someone from the audience to come up on stage to sing with her. She points to... Alba! Alba goes up, very nervous, and sings the chorus with Marina.'],
+['Después del concierto, Alba no puede hablar de otra cosa. «Es el mejor regalo de cumpleaños de mi vida», le dice a Sergio. Sergio sonríe. Los dos meses sin cine valen la pena.','After the concert, Alba cannot talk about anything else. "It is the best birthday present of my life," she tells Sergio. Sergio smiles. Two months without movies are worth it.']],
+q:[
+['¿Dónde estudia Sergio?','En la universidad de Valencia','En Madrid','En un instituto','No estudia','«…estudia en la universidad de Valencia.»'],
+['¿Cuánto cuestan las entradas?','Sesenta euros','Treinta euros','Cien euros','Veinte euros','«…las entradas cuestan sesenta euros.»'],
+['¿Dónde trabaja Sergio los fines de semana?','En una heladería','En un bar','En una tienda de ropa','En la biblioteca','«Trabaja los fines de semana en una heladería.»'],
+['¿Cuánto tiempo ahorra Sergio?','Dos meses','Un mes','Un año','Una semana','«Durante dos meses, Sergio ahorra.»'],
+['¿Por qué compra una entrada para Alba?','Es una sorpresa para su cumpleaños','Ella la pide','Ella paga','Es su novia','«Es una sorpresa para su cumpleaños.»'],
+['¿A qué hora empieza el concierto?','A las nueve','A las seis','A las diez','A las ocho','«El concierto empieza a las nueve…»'],
+['¿Quién lleva una camiseta del grupo en la cola?','Un señor de setenta años','Dos chicas de Francia','Una familia de Murcia','Sergio','«…un señor de setenta años con una camiseta del grupo.»'],
+['¿Cómo se llama la cantante?','Marina','Alba','Sara','Lucía','«La cantante, Marina…»'],
+['¿Cuánto tiempo dura el concierto?','Dos horas','Una hora','Tres horas','Media hora','«Durante dos horas…»'],
+['¿Qué hace Alba al final?','Sube al escenario y canta con Marina','Se va a casa','Compra una camiseta','Llora','«Alba sube… y canta el estribillo con Marina.»']]},
+
+{t:'Mi vecina Rosa',e:'My neighbor Rosa',v:'la vecina=neighbor|las plantas=plants|regar=to water|la escalera=stairs|ayudar=to help|la llave=key',
+p:[
+['Me llamo Tomás y vivo en un edificio antiguo en el centro de Sevilla. No hay ascensor. Mi piso está en el segundo piso. En el primer piso vive mi vecina, Rosa. Tiene ochenta y cinco años.','My name is Tomás and I live in an old building in the center of Seville. There is no elevator. My apartment is on the second floor. My neighbor Rosa lives on the first floor. She is eighty-five.'],
+['Rosa vive sola desde hace muchos años. Su marido murió y sus hijos viven en Alemania. Pero Rosa nunca está triste. Siempre canta mientras cocina, y su casa huele a canela y a café.','Rosa has lived alone for many years. Her husband died and her children live in Germany. But Rosa is never sad. She always sings while she cooks, and her house smells of cinnamon and coffee.'],
+['Rosa tiene muchísimas plantas en su balcón: geranios rojos, rosas, hierbas aromáticas y un limonero pequeño. Las riega todas las mañanas a las ocho. Los turistas siempre hacen fotos de su balcón.','Rosa has lots and lots of plants on her balcony: red geraniums, roses, herbs and a small lemon tree. She waters them every morning at eight. Tourists always take pictures of her balcony.'],
+['Los martes y los viernes, yo hago la compra para Rosa. Sus piernas no son fuertes y la escalera es difícil para ella. Ella me da una lista y el dinero. Yo compro leche, pan, fruta y, siempre, chocolate negro.','On Tuesdays and Fridays, I do the shopping for Rosa. Her legs are not strong and the stairs are hard for her. She gives me a list and the money. I buy milk, bread, fruit and, always, dark chocolate.'],
+['Cuando vuelvo con la compra, Rosa siempre me invita a un café. Hablamos durante una hora. Ella me cuenta historias de Sevilla cuando era joven: los bailes, el cine en la calle, el tranvía. Me encantan sus historias.','When I come back with the shopping, Rosa always invites me in for a coffee. We talk for an hour. She tells me stories about Seville when she was young: the dances, outdoor movies, the streetcar. I love her stories.'],
+['Rosa también me ayuda a mí. Cuando trabajo hasta tarde, ella recibe mis paquetes. Cuando estoy enfermo, me trae sopa. Y en agosto, cuando voy de vacaciones, tiene la llave de mi piso y riega mis plantas, que no son tan bonitas como las suyas.','Rosa helps me too. When I work late, she receives my packages. When I am sick, she brings me soup. And in August, when I go on vacation, she has the key to my apartment and waters my plants, which are not as pretty as hers.'],
+['El mes pasado, Rosa me enseñó a hacer su receta especial: torrijas, un dulce típico de Semana Santa. Mis torrijas no están tan buenas como las de ella, pero Rosa dice que voy mejorando.','Last month, Rosa taught me to make her special recipe: torrijas, a typical Holy Week sweet. My torrijas are not as good as hers, but Rosa says I am getting better.'],
+['Mis amigos dicen que es raro tener una amiga de ochenta y cinco años. Yo no creo que sea raro. Rosa no es solo mi vecina. Es como una abuela para mí.','My friends say it is strange to have an eighty-five-year-old friend. I do not think it is strange. Rosa is not just my neighbor. She is like a grandmother to me.']],
+q:[
+['¿Dónde vive Tomás?','En el centro de Sevilla','En Madrid','En Alemania','En un pueblo','«…vivo en un edificio antiguo en el centro de Sevilla.»'],
+['¿En qué piso vive Rosa?','En el primero','En el segundo','En el tercero','En la planta baja','«En el primer piso vive mi vecina, Rosa.»'],
+['¿Dónde viven los hijos de Rosa?','En Alemania','En Sevilla','En Madrid','En Francia','«…sus hijos viven en Alemania.»'],
+['¿A qué huele la casa de Rosa?','A canela y a café','A flores','A pan','A limón','«…su casa huele a canela y a café.»'],
+['¿A qué hora riega Rosa sus plantas?','A las ocho','A las diez','Por la noche','A mediodía','«Las riega todas las mañanas a las ocho.»'],
+['¿Qué días hace Tomás la compra para Rosa?','Los martes y los viernes','Los lunes','Los sábados','Todos los días','«Los martes y los viernes, yo hago la compra para Rosa.»'],
+['¿Qué compra Tomás siempre para Rosa?','Chocolate negro','Flores','Vino','Galletas','«…y, siempre, chocolate negro.»'],
+['¿Qué hace Rosa cuando Tomás está enfermo?','Le trae sopa','Llama al médico','Le compra medicinas','Nada','«Cuando estoy enfermo, me trae sopa.»'],
+['¿Qué receta le enseñó Rosa?','Torrijas','Paella','Gazpacho','Tortilla','«…su receta especial: torrijas…»'],
+['¿Qué es Rosa para Tomás?','Como una abuela','Su jefa','Su tía','Su profesora','«Es como una abuela para mí.»']]},
+
+{t:'El tren a Toledo',e:'The train to Toledo',v:'la estación=station|el billete=ticket|el andén=platform|perder el tren=to miss the train|el horario=schedule|el turista=tourist',
+p:[
+['Emma es inglesa. Tiene sesenta años y está de vacaciones en Madrid con su marido, George. Hoy quieren hacer una excursión a Toledo. Emma habla un poco de español porque estudia en una academia en Londres.','Emma is English. She is sixty and is on vacation in Madrid with her husband, George. Today they want to take a trip to Toledo. Emma speaks a little Spanish because she studies at a language school in London.'],
+['Por la mañana, van a la estación de Atocha. La estación es enorme. Dentro hay un jardín tropical con plantas y tortugas. George quiere hacer fotos, pero Emma dice: «Primero, los billetes».','In the morning, they go to Atocha station. The station is huge. Inside there is a tropical garden with plants and turtles. George wants to take pictures, but Emma says, "First, the tickets."'],
+['En la taquilla, Emma habla en español: «Buenos días. Dos billetes de ida y vuelta a Toledo, por favor». El hombre de la taquilla sonríe. «El próximo tren sale a las diez y veinte, del andén cinco. Son cuarenta euros».','At the ticket window, Emma speaks in Spanish: "Good morning. Two round-trip tickets to Toledo, please." The man at the window smiles. "The next train leaves at ten twenty, from platform five. That is forty euros."'],
+['Son las diez y cinco. Emma y George compran dos cafés y caminan al andén. Pero en el andén cinco hay un tren a Valencia, no a Toledo. Emma está confundida. Pregunta a una señora.','It is five past ten. Emma and George buy two coffees and walk to the platform. But on platform five there is a train to Valencia, not to Toledo. Emma is confused. She asks a lady.'],
+['La señora mira la pantalla. «Hoy el tren a Toledo sale del andén ocho. Hay un cambio», explica. Emma mira el reloj: son las diez y dieciocho. «¡Corre, George!», dice. Corren con los cafés en la mano.','The lady looks at the screen. "Today the train to Toledo leaves from platform eight. There is a change," she explains. Emma looks at her watch: it is ten eighteen. "Run, George!" she says. They run with their coffees in their hands.'],
+['Llegan al tren justo a tiempo. Las puertas se cierran detrás de ellos. George tiene café en la camisa, pero se ríe. El viaje dura solo treinta y tres minutos. Por la ventana ven campos amarillos y olivos.','They reach the train just in time. The doors close behind them. George has coffee on his shirt, but he laughs. The trip takes only thirty-three minutes. Through the window they see yellow fields and olive trees.'],
+['Toledo es precioso. Pasan el día caminando por calles estrechas, visitan la catedral y comen en un restaurante pequeño. Emma pide cordero y George pide carcamusas, un plato típico con carne y tomate.','Toledo is beautiful. They spend the day walking through narrow streets, visit the cathedral and eat at a small restaurant. Emma orders lamb and George orders carcamusas, a typical dish with meat and tomato.'],
+['Por la tarde, antes de volver, Emma mira el horario dos veces y pregunta en información. Esta vez llegan al andén correcto con quince minutos de margen. En el tren, George dice: «Tu español es muy útil». Emma está muy orgullosa.','In the afternoon, before going back, Emma checks the schedule twice and asks at the information desk. This time they reach the right platform with fifteen minutes to spare. On the train, George says, "Your Spanish is very useful." Emma is very proud.']],
+q:[
+['¿De dónde es Emma?','De Inglaterra','De Estados Unidos','De España','De Irlanda','«Emma es inglesa.»'],
+['¿Dónde estudia Emma español?','En una academia en Londres','En Madrid','En la universidad','Con un libro','«…estudia en una academia en Londres.»'],
+['¿Qué hay dentro de la estación de Atocha?','Un jardín tropical con plantas y tortugas','Un museo','Un mercado','Una piscina','«Dentro hay un jardín tropical con plantas y tortugas.»'],
+['¿Qué tipo de billetes compra Emma?','De ida y vuelta','Solo de ida','De primera clase','Para el autobús','«Dos billetes de ida y vuelta a Toledo…»'],
+['¿Cuánto cuestan los billetes?','Cuarenta euros','Veinte euros','Treinta y tres euros','Diez euros','«Son cuarenta euros.»'],
+['¿Qué tren hay en el andén cinco?','Un tren a Valencia','El tren a Toledo','Ningún tren','Un tren a Sevilla','«…en el andén cinco hay un tren a Valencia…»'],
+['¿De qué andén sale hoy el tren a Toledo?','Del andén ocho','Del andén cinco','Del andén tres','Del andén diez','«Hoy el tren a Toledo sale del andén ocho.»'],
+['¿Qué le pasa a George al correr?','Tiene café en la camisa','Pierde su billete','Se cae','Pierde el tren','«George tiene café en la camisa…»'],
+['¿Cuánto dura el viaje?','Treinta y tres minutos','Una hora','Diez minutos','Dos horas','«El viaje dura solo treinta y tres minutos.»'],
+['¿Qué pide George en el restaurante?','Carcamusas','Cordero','Pescado','Paella','«George pide carcamusas…»']]},
+
+{t:'La tienda de ropa',e:'The clothing store',v:'la talla=size|el probador=fitting room|las rebajas=sales|devolver=to return|el recibo=receipt|el descuento=discount',
+p:[
+['Es enero y hay rebajas en todas las tiendas. Natalia necesita un abrigo nuevo porque su abrigo viejo tiene un agujero en el bolsillo. El sábado por la mañana, va al centro comercial con su hija, Irene.','It is January and there are sales in all the stores. Natalia needs a new coat because her old coat has a hole in the pocket. On Saturday morning, she goes to the mall with her daughter, Irene.'],
+['El centro comercial está lleno de gente. Natalia e Irene entran en una tienda grande. Hay ropa por todas partes y mucho ruido. Irene, que tiene dieciséis años, va directamente a la sección de zapatillas.','The mall is full of people. Natalia and Irene go into a big store. There are clothes everywhere and a lot of noise. Irene, who is sixteen, goes straight to the sneaker section.'],
+['Natalia busca abrigos. Encuentra uno largo, de color verde oscuro, muy bonito. Cuesta ciento veinte euros, pero con el descuento de las rebajas cuesta setenta. Natalia busca su talla, la cuarenta.','Natalia looks for coats. She finds a long one, dark green, very pretty. It costs one hundred twenty euros, but with the sale discount it costs seventy. Natalia looks for her size, a forty.'],
+['No hay talla cuarenta. Hay una treinta y ocho y una cuarenta y dos. Natalia pregunta a una dependienta. La dependienta mira en el ordenador. «Lo siento, no tenemos más. Pero puede probar la cuarenta y dos», dice.','There is no size forty. There is a thirty-eight and a forty-two. Natalia asks a salesclerk. The clerk checks the computer. "I am sorry, we do not have any more. But you can try the forty-two," she says.'],
+['Natalia va al probador. Hay una cola de diez minutos. Por fin, se prueba el abrigo. Es un poco grande, pero es cómodo y caliente. Natalia piensa que con un jersey debajo está perfecto.','Natalia goes to the fitting room. There is a ten-minute line. Finally, she tries on the coat. It is a little big, but it is comfortable and warm. Natalia thinks that with a sweater underneath it is perfect.'],
+['Irene llega con unas zapatillas blancas. «Mamá, ¿me compras estas zapatillas? Están rebajadas», dice. Cuestan cuarenta y cinco euros. Natalia dice que sí, pero Irene tiene que lavar los platos durante un mes.','Irene arrives with a pair of white sneakers. "Mom, will you buy me these sneakers? They are on sale," she says. They cost forty-five euros. Natalia says yes, but Irene has to wash the dishes for a month.'],
+['En la caja, Natalia paga ciento quince euros con tarjeta. La dependienta le da el recibo y dice: «Si quiere devolver algo, tiene treinta días». Natalia guarda el recibo en su bolso.','At the register, Natalia pays one hundred fifteen euros by card. The clerk gives her the receipt and says, "If you want to return something, you have thirty days." Natalia puts the receipt in her bag.'],
+['Al salir, Natalia ve el mismo abrigo verde en otra tienda, en talla cuarenta y por sesenta euros. Mira a Irene. Irene se ríe: «Tienes el recibo, mamá». El lunes, Natalia devuelve el primer abrigo y compra el segundo.','On the way out, Natalia sees the same green coat in another store, in size forty and for sixty euros. She looks at Irene. Irene laughs: "You have the receipt, Mom." On Monday, Natalia returns the first coat and buys the second one.']],
+q:[
+['¿En qué mes es la historia?','En enero','En diciembre','En agosto','En marzo','«Es enero y hay rebajas…»'],
+['¿Por qué necesita Natalia un abrigo nuevo?','Su abrigo viejo tiene un agujero en el bolsillo','Hace mucho frío','Su abrigo es pequeño','Perdió su abrigo','«…su abrigo viejo tiene un agujero en el bolsillo.»'],
+['¿Cuántos años tiene Irene?','Dieciséis','Doce','Dieciocho','Veinte','«Irene, que tiene dieciséis años…»'],
+['¿De qué color es el abrigo?','Verde oscuro','Negro','Azul','Gris','«…de color verde oscuro…»'],
+['¿Cuánto cuesta el abrigo con descuento?','Setenta euros','Ciento veinte euros','Sesenta euros','Cuarenta y cinco euros','«…con el descuento de las rebajas cuesta setenta.»'],
+['¿Qué talla usa Natalia normalmente?','La cuarenta','La treinta y ocho','La cuarenta y dos','La treinta y seis','«Natalia busca su talla, la cuarenta.»'],
+['¿Cuánto tiempo espera en el probador?','Diez minutos','Treinta minutos','Una hora','No espera','«Hay una cola de diez minutos.»'],
+['¿Qué tiene que hacer Irene por las zapatillas?','Lavar los platos durante un mes','Pagar la mitad','Limpiar su habitación','Nada','«…Irene tiene que lavar los platos durante un mes.»'],
+['¿Cuántos días hay para devolver algo?','Treinta','Quince','Siete','Sesenta','«…tiene treinta días.»'],
+['¿Qué hace Natalia el lunes?','Devuelve el primer abrigo y compra el segundo','Devuelve las zapatillas','Compra otro abrigo sin devolver nada','Vuelve con Irene a comprar más','«…devuelve el primer abrigo y compra el segundo.»']]}
+);
+
+A1.push(
+{t:'El partido de fútbol',e:'The soccer game',v:'el partido=game, match|el equipo=team|el gol=goal|el entrenador=coach|ganar=to win|perder=to lose',
+p:[
+['Mateo tiene once años y juega en el equipo de fútbol de su colegio, Los Tigres. Entrena los martes y los jueves después de clase. Su posición es portero. Le gusta mucho, pero a veces está nervioso.','Mateo is eleven and plays on his school soccer team, Los Tigres. He practices on Tuesdays and Thursdays after class. His position is goalkeeper. He really likes it, but sometimes he gets nervous.'],
+['Este sábado hay un partido muy importante: la final del torneo de la ciudad contra Los Leones, el mejor equipo de la liga. Los Leones no pierden un partido desde hace dos años.','This Saturday there is a very important game: the final of the city tournament against Los Leones, the best team in the league. Los Leones have not lost a game in two years.'],
+['El viernes por la noche, Mateo no puede dormir. Piensa en el partido todo el tiempo. Su padre entra en la habitación y le dice: «Lo importante es jugar bien y divertirse. Ganar o perder no es lo más importante».','On Friday night, Mateo cannot sleep. He thinks about the game all the time. His father comes into the room and tells him, "The important thing is to play well and have fun. Winning or losing is not the most important thing."'],
+['El sábado, el campo está lleno. Están los padres, los abuelos, los hermanos y los profesores. La madre de Mateo tiene una bandera naranja, el color de Los Tigres. El partido empieza a las diez.','On Saturday, the field is full. There are parents, grandparents, brothers and sisters and teachers. Mateo\'s mother has an orange flag, the color of Los Tigres. The game starts at ten.'],
+['Los Leones juegan muy bien. En el minuto quince, marcan el primer gol. Mateo está triste, pero su entrenadora, Silvia, grita: «¡Vamos, Mateo! ¡Tú puedes!». Mateo respira y se concentra.','Los Leones play very well. In the fifteenth minute, they score the first goal. Mateo is sad, but his coach, Silvia, shouts, "Come on, Mateo! You can do it!" Mateo breathes and concentrates.'],
+['En la segunda parte, Mateo para tres tiros muy difíciles. El público aplaude. Entonces, en el minuto cuarenta, su amiga Lola corre por la banda y marca un gol fantástico. ¡Uno a uno!','In the second half, Mateo stops three very hard shots. The crowd applauds. Then, in the fortieth minute, his friend Lola runs down the wing and scores a fantastic goal. One to one!'],
+['El partido termina en empate y hay penaltis. Los Tigres marcan cuatro. Los Leones marcan tres. El último penalti es de Los Leones. Si marcan, hay más penaltis. El jugador corre, dispara... y Mateo para el balón con las dos manos.','The game ends in a tie and there are penalty kicks. Los Tigres score four. Los Leones score three. The last penalty is for Los Leones. If they score, there are more penalties. The player runs, shoots... and Mateo stops the ball with both hands.'],
+['¡Los Tigres ganan! Todos los jugadores corren hacia Mateo y lo abrazan. Su madre llora de alegría con la bandera naranja. Por la noche, Mateo duerme con la medalla al lado de la cama. Esta vez duerme muy bien.','Los Tigres win! All the players run to Mateo and hug him. His mother cries with joy holding the orange flag. That night, Mateo sleeps with the medal next to his bed. This time he sleeps very well.']],
+q:[
+['¿En qué posición juega Mateo?','Portero','Delantero','Defensa','Entrenador','«Su posición es portero.»'],
+['¿Qué días entrena?','Los martes y los jueves','Los lunes y los miércoles','Los sábados','Todos los días','«Entrena los martes y los jueves después de clase.»'],
+['¿Contra quién juegan la final?','Contra Los Leones','Contra Los Tigres','Contra Los Faros','Contra otro colegio sin nombre','«…la final del torneo de la ciudad contra Los Leones…»'],
+['¿Qué le dice su padre el viernes?','Que lo importante es jugar bien y divertirse','Que tiene que ganar','Que no juegue','Que duerma en el sofá','«Lo importante es jugar bien y divertirse.»'],
+['¿De qué color es la bandera de la madre?','Naranja','Azul','Roja','Verde','«…una bandera naranja, el color de Los Tigres.»'],
+['¿Cuándo marcan Los Leones el primer gol?','En el minuto quince','En el minuto cuarenta','Al principio','En los penaltis','«En el minuto quince, marcan el primer gol.»'],
+['¿Cómo se llama la entrenadora?','Silvia','Lola','Marina','Carmen','«…su entrenadora, Silvia…»'],
+['¿Quién marca el gol de Los Tigres?','Lola','Mateo','Silvia','El padre de Mateo','«…su amiga Lola… marca un gol fantástico.»'],
+['¿Cuántos penaltis marcan Los Tigres?','Cuatro','Tres','Cinco','Dos','«Los Tigres marcan cuatro.»'],
+['¿Con qué duerme Mateo esa noche?','Con la medalla al lado de la cama','Con el balón','Con la bandera','Con sus zapatillas','«…duerme con la medalla al lado de la cama.»']]},
+
+{t:'El jardín de Pedro',e:'Pedro\'s garden',v:'el huerto=vegetable garden|plantar=to plant|la semilla=seed|crecer=to grow|la cosecha=harvest|jubilado=retired',
+p:[
+['Pedro tiene sesenta y siete años y está jubilado. Durante cuarenta años trabajó en un banco en Zaragoza. Ahora tiene mucho tiempo libre, pero al principio no sabía qué hacer. Estaba aburrido y un poco triste.','Pedro is sixty-seven and retired. For forty years he worked at a bank in Zaragoza. Now he has a lot of free time, but at first he did not know what to do. He was bored and a little sad.'],
+['Un día, su hija le dice: «Papá, ¿por qué no haces un huerto? Hay un terreno libre detrás de tu casa». Pedro no sabe nada de plantas, pero decide probar. Compra libros, herramientas y muchas semillas.','One day, his daughter tells him, "Dad, why don\'t you make a vegetable garden? There is an empty lot behind your house." Pedro knows nothing about plants, but he decides to try. He buys books, tools and lots of seeds.'],
+['En marzo, Pedro empieza a trabajar. Limpia el terreno, quita las piedras y prepara la tierra. Es un trabajo duro. Le duele la espalda, pero se siente bien. Le gusta estar al aire libre.','In March, Pedro starts working. He clears the lot, removes the stones and prepares the soil. It is hard work. His back hurts, but he feels good. He likes being outdoors.'],
+['En abril, planta tomates, lechugas, pimientos, calabacines y fresas. Riega el huerto todas las tardes. Cada mañana, lo primero que hace es mirar las plantas con su café en la mano.','In April, he plants tomatoes, lettuce, peppers, zucchini and strawberries. He waters the garden every afternoon. Every morning, the first thing he does is look at the plants with his coffee in his hand.'],
+['Su vecino, Ángel, tiene un huerto desde hace treinta años. Un día, mira por encima de la valla y se ríe. «Pedro, los tomates necesitan más sol. Y las lechugas, menos agua». Desde ese día, Ángel le da consejos.','His neighbor, Ángel, has had a vegetable garden for thirty years. One day, he looks over the fence and laughs. "Pedro, tomatoes need more sun. And lettuce needs less water." From that day on, Ángel gives him advice.'],
+['No todo sale bien. Los caracoles comen las lechugas y una tormenta rompe dos plantas de tomate. Pero los calabacines crecen muchísimo. ¡Hay tantos calabacines que Pedro no sabe qué hacer con ellos!','Not everything goes well. The snails eat the lettuce and a storm breaks two tomato plants. But the zucchini grow enormously. There are so many zucchini that Pedro does not know what to do with them!'],
+['En julio llega la cosecha. Pedro tiene cajas de tomates, pimientos y, claro, calabacines. Regala verduras a sus hijos, a sus vecinos y a sus antiguos compañeros del banco. Todos están muy contentos.','In July the harvest arrives. Pedro has boxes of tomatoes, peppers and, of course, zucchini. He gives vegetables to his children, his neighbors and his former coworkers from the bank. Everyone is very happy.'],
+['Ahora Pedro ya no está aburrido. Se levanta temprano, trabaja en el huerto y por la tarde juega a las cartas con Ángel. Su nieta lo llama «el abuelo calabacín». A Pedro le encanta su nuevo nombre.','Now Pedro is not bored anymore. He gets up early, works in the garden and in the afternoon plays cards with Ángel. His granddaughter calls him "Grandpa Zucchini." Pedro loves his new name.']],
+q:[
+['¿Dónde trabajó Pedro durante cuarenta años?','En un banco','En una escuela','En un huerto','En una tienda','«Durante cuarenta años trabajó en un banco en Zaragoza.»'],
+['¿Cómo estaba Pedro al principio de su jubilación?','Aburrido y un poco triste','Muy contento','Enfermo','Ocupado','«Estaba aburrido y un poco triste.»'],
+['¿Quién le da la idea del huerto?','Su hija','Su vecino Ángel','Su mujer','Su médico','«…su hija le dice: …¿por qué no haces un huerto?»'],
+['¿Dónde está el terreno?','Detrás de su casa','En el campo','En el parque','En casa de su hija','«Hay un terreno libre detrás de tu casa.»'],
+['¿Qué le duele a Pedro cuando trabaja?','La espalda','Las piernas','La cabeza','Las manos','«Le duele la espalda…»'],
+['¿Qué hace Pedro cada mañana?','Mira las plantas con su café','Riega el huerto','Va al banco','Lee el periódico','«…mirar las plantas con su café en la mano.»'],
+['¿Desde cuándo tiene Ángel un huerto?','Desde hace treinta años','Desde hace un año','Desde marzo','Desde niño','«…tiene un huerto desde hace treinta años.»'],
+['¿Qué comen los caracoles?','Las lechugas','Los tomates','Las fresas','Los calabacines','«Los caracoles comen las lechugas…»'],
+['¿Qué verdura crece muchísimo?','Los calabacines','Los pimientos','Las lechugas','Las fresas','«…los calabacines crecen muchísimo.»'],
+['¿Cómo lo llama su nieta?','«El abuelo calabacín»','«El abuelo tomate»','«El banquero»','«El jardinero»','«Su nieta lo llama «el abuelo calabacín».»']]},
+
+{t:'La visita al médico',e:'The doctor\'s visit',v:'el médico=doctor|la cita=appointment|la fiebre=fever|la garganta=throat|la receta=prescription|la farmacia=pharmacy',
+p:[
+['Laura se despierta el miércoles con dolor de cabeza y dolor de garganta. Tiene frío y está muy cansada. Se pone el termómetro: treinta y ocho grados y medio. Tiene fiebre.','Laura wakes up on Wednesday with a headache and a sore throat. She is cold and very tired. She takes her temperature: thirty-eight and a half degrees. She has a fever.'],
+['Laura llama a su trabajo. Es secretaria en una oficina de abogados. Habla con su jefe, el señor Navarro. «No pasa nada, Laura. Descansa y ve al médico», dice él.','Laura calls her job. She is a secretary at a law office. She talks to her boss, Mr. Navarro. "It is no problem, Laura. Rest and go to the doctor," he says.'],
+['Después, Laura llama al centro de salud para pedir una cita. La recepcionista dice que hay una cita a las once y media con la doctora Gil. Laura acepta. Bebe un té con miel y se viste despacio.','Then Laura calls the health center to make an appointment. The receptionist says there is an appointment at eleven thirty with Dr. Gil. Laura accepts. She drinks tea with honey and gets dressed slowly.'],
+['El centro de salud está a diez minutos de su casa. En la sala de espera hay mucha gente: una madre con un bebé, un señor mayor con un bastón y un chico joven con el brazo vendado. Laura espera veinte minutos.','The health center is ten minutes from her house. In the waiting room there are many people: a mother with a baby, an older man with a cane and a young man with a bandaged arm. Laura waits twenty minutes.'],
+['Por fin, la doctora la llama. La doctora Gil es joven y muy amable. Le pregunta: «¿Qué le pasa?». Laura explica sus síntomas. La doctora le mira la garganta, le escucha el pecho y le toma la temperatura.','Finally, the doctor calls her. Dr. Gil is young and very kind. She asks her, "What is wrong?" Laura explains her symptoms. The doctor looks at her throat, listens to her chest and takes her temperature.'],
+['«Tiene una infección de garganta», dice la doctora. «No es grave. Le voy a dar un antibiótico. Tiene que tomar una pastilla cada ocho horas durante siete días. Y tiene que beber mucha agua y descansar».','"You have a throat infection," says the doctor. "It is not serious. I am going to give you an antibiotic. You have to take a pill every eight hours for seven days. And you have to drink a lot of water and rest."'],
+['Laura pregunta si puede trabajar. «Esta semana, no», responde la doctora. «Puede volver al trabajo el lunes». Le da la receta y un papel para su jefe.','Laura asks if she can work. "Not this week," answers the doctor. "You can go back to work on Monday." She gives her the prescription and a note for her boss.'],
+['Laura va a la farmacia de la esquina y compra el antibiótico. Vuelve a casa, se pone el pijama y se acuesta en el sofá con una manta. Su gata se sienta encima de ella. El lunes, Laura vuelve al trabajo sin fiebre y con mucha energía.','Laura goes to the pharmacy on the corner and buys the antibiotic. She goes back home, puts on her pajamas and lies down on the sofa with a blanket. Her cat sits on top of her. On Monday, Laura goes back to work with no fever and lots of energy.']],
+q:[
+['¿Qué le duele a Laura el miércoles?','La cabeza y la garganta','El estómago','La espalda','Las piernas','«…con dolor de cabeza y dolor de garganta.»'],
+['¿Qué temperatura tiene?','Treinta y ocho grados y medio','Treinta y siete','Cuarenta','Treinta y nueve','«…treinta y ocho grados y medio.»'],
+['¿Dónde trabaja Laura?','En una oficina de abogados','En un hospital','En una farmacia','En una escuela','«Es secretaria en una oficina de abogados.»'],
+['¿A qué hora es la cita?','A las once y media','A las diez','A las doce','A las nueve y media','«…hay una cita a las once y media…»'],
+['¿Qué bebe Laura antes de salir?','Un té con miel','Un café','Agua','Zumo de naranja','«Bebe un té con miel…»'],
+['¿Cuánto tiempo espera en la sala de espera?','Veinte minutos','Diez minutos','Una hora','Cinco minutos','«Laura espera veinte minutos.»'],
+['¿Qué tiene Laura?','Una infección de garganta','La gripe','Una alergia','Nada grave, solo cansancio','«Tiene una infección de garganta.»'],
+['¿Cada cuánto tiempo tiene que tomar una pastilla?','Cada ocho horas','Cada doce horas','Una vez al día','Cada cuatro horas','«…una pastilla cada ocho horas durante siete días.»'],
+['¿Cuándo puede volver al trabajo?','El lunes','Mañana','El viernes','En dos semanas','«Puede volver al trabajo el lunes.»'],
+['¿Quién se sienta encima de Laura en el sofá?','Su gata','Su perro','Su hija','Nadie','«Su gata se sienta encima de ella.»']]},
+
+{t:'El hotel en la montaña',e:'The mountain hotel',v:'la montaña=mountain|la habitación=room|la nieve=snow|esquiar=to ski|la chimenea=fireplace|la vista=view',
+p:[
+['En diciembre, Raúl y su mujer, Silvia, pasan un fin de semana en los Pirineos. Reservan una habitación en un hotel pequeño en un pueblo de montaña. Viven en Barcelona y el viaje en coche dura tres horas.','In December, Raúl and his wife, Silvia, spend a weekend in the Pyrenees. They book a room at a small hotel in a mountain village. They live in Barcelona and the car trip takes three hours.'],
+['Llegan el viernes por la noche. Nieva mucho y la carretera es difícil. Raúl conduce muy despacio. Cuando por fin llegan al hotel, están cansados y tienen hambre.','They arrive on Friday night. It is snowing a lot and the road is difficult. Raúl drives very slowly. When they finally arrive at the hotel, they are tired and hungry.'],
+['El hotel es de piedra y madera. En la entrada hay una chimenea grande con fuego. La dueña, Montse, los recibe con una sonrisa. «¡Bienvenidos! ¿Tienen hambre? La cocina está abierta hasta las diez».','The hotel is made of stone and wood. In the entrance there is a big fireplace with a fire. The owner, Montse, welcomes them with a smile. "Welcome! Are you hungry? The kitchen is open until ten."'],
+['Cenan sopa de cebolla, carne con setas y una crema catalana. Todo está buenísimo. Después, suben a su habitación. Es pequeña, pero muy bonita, con una cama grande y un balcón.','They have onion soup, meat with mushrooms and a crema catalana. Everything is delicious. Then they go up to their room. It is small but very pretty, with a big bed and a balcony.'],
+['El sábado por la mañana, abren las cortinas. La vista es increíble: montañas blancas, un cielo azul y árboles con nieve. El pueblo parece una postal. Silvia hace muchas fotos.','On Saturday morning, they open the curtains. The view is amazing: white mountains, a blue sky and trees with snow. The village looks like a postcard. Silvia takes many photos.'],
+['Después del desayuno, van a la estación de esquí. Silvia esquía muy bien porque aprendió de niña. Raúl no sabe esquiar. Toma una clase de dos horas con un profesor muy paciente. Se cae muchas veces, pero al final baja una pista fácil sin caerse.','After breakfast, they go to the ski resort. Silvia skis very well because she learned as a child. Raúl does not know how to ski. He takes a two-hour lesson with a very patient instructor. He falls many times, but in the end he goes down an easy slope without falling.'],
+['Por la tarde, vuelven al hotel y se sientan al lado de la chimenea. Beben chocolate caliente y juegan a las cartas con otros huéspedes: una pareja de Francia y una familia de Valencia.','In the afternoon, they go back to the hotel and sit by the fireplace. They drink hot chocolate and play cards with other guests: a couple from France and a family from Valencia.'],
+['El domingo, antes de irse, Raúl pregunta a Montse si tienen habitaciones para febrero. «Quiero volver y esquiar mejor», dice. Silvia se ríe. Reservan la misma habitación, con la misma vista.','On Sunday, before leaving, Raúl asks Montse if they have rooms for February. "I want to come back and ski better," he says. Silvia laughs. They book the same room, with the same view.']],
+q:[
+['¿Adónde van Raúl y Silvia?','A los Pirineos','A la playa','A Madrid','A Francia','«…pasan un fin de semana en los Pirineos.»'],
+['¿Cuánto dura el viaje en coche?','Tres horas','Una hora','Cinco horas','Media hora','«…el viaje en coche dura tres horas.»'],
+['¿Qué tiempo hace cuando llegan?','Nieva mucho','Hace sol','Llueve','Hace calor','«Nieva mucho y la carretera es difícil.»'],
+['¿De qué es el hotel?','De piedra y madera','De cristal','De ladrillo','Es moderno','«El hotel es de piedra y madera.»'],
+['¿Hasta qué hora está abierta la cocina?','Hasta las diez','Hasta las nueve','Hasta las once','Toda la noche','«La cocina está abierta hasta las diez.»'],
+['¿Qué toman de postre?','Crema catalana','Tarta de chocolate','Helado','Fruta','«…y una crema catalana.»'],
+['¿Cómo es la vista desde la habitación?','Montañas blancas, cielo azul y árboles con nieve','El mar','Una calle con coches','Un lago','«…montañas blancas, un cielo azul y árboles con nieve.»'],
+['¿Por qué esquía bien Silvia?','Porque aprendió de niña','Porque es profesora','Porque vive en la montaña','No esquía bien','«…porque aprendió de niña.»'],
+['¿Con quién juegan a las cartas?','Con una pareja de Francia y una familia de Valencia','Con Montse','Con el profesor de esquí','Solos','«…una pareja de Francia y una familia de Valencia.»'],
+['¿Qué hacen antes de irse el domingo?','Reservan otra vez para febrero','Compran recuerdos','Esquían otra vez','Nada especial','«Reservan la misma habitación, con la misma vista.»']]},
+
+{t:'La cena con amigos',e:'Dinner with friends',v:'invitar=to invite|la cena=dinner|el vino=wine|traer=to bring|vegetariano=vegetarian|quemar=to burn',
+p:[
+['Clara tiene un piso nuevo en Madrid y quiere celebrarlo. El viernes, invita a cinco amigos a cenar en su casa: Marcos, Lucía, Hugo, Paula y Óscar. Es la primera vez que Clara cocina para tantas personas.','Clara has a new apartment in Madrid and wants to celebrate. On Friday, she invites five friends to have dinner at her place: Marcos, Lucía, Hugo, Paula and Óscar. It is the first time Clara has cooked for so many people.'],
+['El jueves, Clara piensa en el menú. Quiere hacer pollo al horno con patatas, una ensalada y una tarta de manzana. Pero entonces recuerda que Lucía es vegetariana. Decide hacer también una lasaña de verduras.','On Thursday, Clara thinks about the menu. She wants to make roast chicken with potatoes, a salad and an apple tart. But then she remembers that Lucía is a vegetarian. She decides to make a vegetable lasagna too.'],
+['El viernes, Clara sale del trabajo a las tres y va al supermercado. Compra pollo, patatas, verduras, queso, pasta para la lasaña, manzanas y pan. La compra cuesta setenta euros. Llega a casa a las cinco y empieza a cocinar.','On Friday, Clara leaves work at three and goes to the supermarket. She buys chicken, potatoes, vegetables, cheese, lasagna pasta, apples and bread. The shopping costs seventy euros. She gets home at five and starts cooking.'],
+['Primero hace la tarta. Después, prepara la lasaña. Es más difícil de lo que piensa y la cocina se llena de platos sucios. A las ocho, pone el pollo en el horno y va a ducharse.','First she makes the tart. Then she prepares the lasagna. It is harder than she thinks and the kitchen fills up with dirty dishes. At eight, she puts the chicken in the oven and goes to take a shower.'],
+['A las ocho y media, suena el timbre. Son Marcos y Paula. Traen una botella de vino y flores. Entonces Clara huele algo raro. ¡El pollo! Corre a la cocina. El pollo está negro por fuera. Está quemado.','At eight thirty, the doorbell rings. It is Marcos and Paula. They bring a bottle of wine and flowers. Then Clara smells something strange. The chicken! She runs to the kitchen. The chicken is black on the outside. It is burned.'],
+['Clara está a punto de llorar. Pero Marcos mira la lasaña y dice: «Clara, esta lasaña es enorme. Hay comida para diez personas». Paula tiene otra idea: llamar a la pizzería de la esquina.','Clara is about to cry. But Marcos looks at the lasagna and says, "Clara, this lasagna is huge. There is food for ten people." Paula has another idea: call the pizzeria on the corner.'],
+['Cuando llegan los otros amigos, la mesa tiene lasaña de verduras, ensalada, pan y dos pizzas grandes. Todos comen mucho y dicen que la lasaña está deliciosa. Lucía está muy contenta porque, por una vez, todos comen comida vegetariana con ella.','When the other friends arrive, the table has vegetable lasagna, salad, bread and two large pizzas. Everyone eats a lot and says the lasagna is delicious. Lucía is very happy because, for once, everyone eats vegetarian food with her.'],
+['De postre, comen la tarta de manzana. Hablan y ríen hasta la una de la mañana. Al final, Óscar dice: «La próxima cena es en mi casa. Pero yo no cocino: pedimos pizza desde el principio».','For dessert, they eat the apple tart. They talk and laugh until one in the morning. At the end, Óscar says, "The next dinner is at my place. But I am not cooking: we will order pizza from the start."']],
+q:[
+['¿Por qué quiere Clara hacer una cena?','Para celebrar su piso nuevo','Por su cumpleaños','Por un trabajo nuevo','Por Navidad','«Clara tiene un piso nuevo en Madrid y quiere celebrarlo.»'],
+['¿A cuántos amigos invita?','A cinco','A tres','A diez','A seis','«…invita a cinco amigos a cenar…»'],
+['¿Por qué hace Clara una lasaña de verduras?','Porque Lucía es vegetariana','Porque no le gusta el pollo','Porque es más barata','Porque se lo pide Marcos','«…recuerda que Lucía es vegetariana.»'],
+['¿Cuánto cuesta la compra?','Setenta euros','Cincuenta euros','Cien euros','Treinta euros','«La compra cuesta setenta euros.»'],
+['¿Qué prepara Clara primero?','La tarta','La lasaña','El pollo','La ensalada','«Primero hace la tarta.»'],
+['¿Qué traen Marcos y Paula?','Una botella de vino y flores','Una tarta','Pizza','Nada','«Traen una botella de vino y flores.»'],
+['¿Qué le pasa al pollo?','Se quema','Se cae al suelo','No está cocinado','Está muy salado','«Está quemado.»'],
+['¿Cuál es la idea de Paula?','Llamar a la pizzería de la esquina','Ir a un restaurante','Cocinar otro pollo','Comer solo la tarta','«…llamar a la pizzería de la esquina.»'],
+['¿Hasta qué hora están juntos?','Hasta la una de la mañana','Hasta las once','Hasta las diez','Hasta las tres','«Hablan y ríen hasta la una de la mañana.»'],
+['¿Qué dice Óscar al final?','Que en su cena van a pedir pizza desde el principio','Que él va a cocinar pollo','Que no le gustó la cena','Que quiere la receta de la lasaña','«…pedimos pizza desde el principio.»']]}
+);
+
+A1.push(
+{t:'La fiesta sorpresa',e:'The surprise party',v:'la sorpresa=surprise|el secreto=secret|esconderse=to hide|los globos=balloons|apagar=to turn off|emocionado=moved, excited',
+p:[
+['El sábado, Manuel cumple sesenta años. Su mujer, Isabel, quiere hacer una fiesta sorpresa. Es un secreto. Manuel no sabe nada. Isabel llama a toda la familia y a los amigos de Manuel. Todos dicen que sí.','On Saturday, Manuel turns sixty. His wife, Isabel, wants to throw a surprise party. It is a secret. Manuel knows nothing. Isabel calls the whole family and Manuel\'s friends. They all say yes.'],
+['El problema es que Manuel siempre está en casa los sábados. Le gusta leer el periódico, ver el fútbol y dormir la siesta. Isabel necesita sacarlo de casa durante unas horas.','The problem is that Manuel is always home on Saturdays. He likes to read the newspaper, watch soccer and take a nap. Isabel needs to get him out of the house for a few hours.'],
+['Isabel habla con Jaime, el mejor amigo de Manuel. Jaime tiene un plan: invita a Manuel a pescar en el río el sábado por la mañana. A Manuel le encanta pescar. Acepta inmediatamente.','Isabel talks to Jaime, Manuel\'s best friend. Jaime has a plan: he invites Manuel to go fishing at the river on Saturday morning. Manuel loves fishing. He accepts immediately.'],
+['El sábado, a las ocho, Manuel y Jaime salen hacia el río. Entonces empieza el trabajo en casa. Los hijos de Manuel, Ana y Raúl, llegan con globos, platos y vasos. La hermana de Isabel trae una tarta enorme de chocolate y fresas.','On Saturday, at eight, Manuel and Jaime head off to the river. Then the work at home begins. Manuel\'s children, Ana and Raúl, arrive with balloons, plates and cups. Isabel\'s sister brings a huge chocolate and strawberry cake.'],
+['Isabel cocina toda la mañana: croquetas, tortilla, empanada y ensaladas. Raúl pone las luces en el jardín y Ana prepara la música con las canciones favoritas de su padre, canciones de los años setenta.','Isabel cooks all morning: croquettes, omelet, empanada and salads. Raúl puts up the lights in the garden and Ana gets the music ready with her father\'s favorite songs, songs from the seventies.'],
+['A las dos, llegan los invitados: unas cuarenta personas, entre familia, vecinos y antiguos compañeros de trabajo. Jaime manda un mensaje a Isabel: «Llegamos en diez minutos». Todos se esconden en el salón y apagan las luces.','At two, the guests arrive: about forty people, including family, neighbors and former coworkers. Jaime sends Isabel a message: "We will be there in ten minutes." Everyone hides in the living room and turns off the lights.'],
+['Manuel abre la puerta. Está cansado y un poco triste porque no ha pescado nada. «Isabel, ¿por qué está todo oscuro?», pregunta. Entonces se encienden las luces y todos gritan: «¡Sorpresa! ¡Feliz cumpleaños!».','Manuel opens the door. He is tired and a little sad because he has not caught anything. "Isabel, why is everything dark?" he asks. Then the lights come on and everyone shouts, "Surprise! Happy birthday!"'],
+['Manuel no puede hablar. Mira a su familia, a sus amigos, los globos y la tarta. Tiene lágrimas en los ojos. Por fin dice: «Es el mejor cumpleaños de mi vida. Y no he pescado ni un pez». Todos se ríen, y la fiesta dura hasta la medianoche.','Manuel cannot speak. He looks at his family, his friends, the balloons and the cake. He has tears in his eyes. Finally he says, "It is the best birthday of my life. And I did not catch a single fish." Everyone laughs, and the party lasts until midnight.']],
+q:[
+['¿Cuántos años cumple Manuel?','Sesenta','Cincuenta','Setenta','Sesenta y cinco','«…Manuel cumple sesenta años.»'],
+['¿Quién organiza la fiesta?','Su mujer, Isabel','Su hijo Raúl','Su amigo Jaime','Su hermana','«Su mujer, Isabel, quiere hacer una fiesta sorpresa.»'],
+['¿Qué le gusta hacer a Manuel los sábados?','Leer el periódico, ver el fútbol y dormir la siesta','Ir al gimnasio','Trabajar en el jardín','Cocinar','«Le gusta leer el periódico, ver el fútbol y dormir la siesta.»'],
+['¿Cuál es el plan de Jaime?','Invitar a Manuel a pescar','Invitarlo al cine','Llevarlo a comer','Ir al fútbol','«…invita a Manuel a pescar en el río…»'],
+['¿Qué trae la hermana de Isabel?','Una tarta de chocolate y fresas','Globos','Las luces','Croquetas','«…trae una tarta enorme de chocolate y fresas.»'],
+['¿Qué música prepara Ana?','Canciones de los años setenta','Música clásica','Canciones nuevas','Flamenco','«…canciones de los años setenta.»'],
+['¿Cuántos invitados llegan?','Unas cuarenta personas','Diez personas','Cien personas','Veinte personas','«…unas cuarenta personas…»'],
+['¿Dónde se esconden los invitados?','En el salón','En el jardín','En la cocina','En el garaje','«Todos se esconden en el salón…»'],
+['¿Por qué está Manuel un poco triste al llegar?','Porque no ha pescado nada','Porque nadie lo felicita','Porque está enfermo','Porque llueve','«…porque no ha pescado nada.»'],
+['¿Hasta qué hora dura la fiesta?','Hasta la medianoche','Hasta las seis','Hasta las diez','Hasta el amanecer','«…la fiesta dura hasta la medianoche.»']]},
+
+{t:'Las fotos antiguas',e:'The old photos',v:'la caja=box|el desván=attic|la boda=wedding|joven=young|recordar=to remember|la historia=story',
+p:[
+['Alicia tiene cuarenta años y vive en Santander. Este domingo está en casa de su madre, Teresa, para ayudarla a limpiar el desván. Hay muchas cosas viejas: muebles, juguetes, libros y ropa de hace treinta años.','Alicia is forty and lives in Santander. This Sunday she is at her mother Teresa\'s house to help her clean the attic. There are many old things: furniture, toys, books and clothes from thirty years ago.'],
+['Debajo de una mesa, Alicia encuentra una caja de cartón con fotos antiguas. Muchas fotos son en blanco y negro. Baja la caja a la cocina y las dos mujeres se sientan a mirar las fotos con un café.','Under a table, Alicia finds a cardboard box with old photos. Many of the photos are in black and white. She brings the box down to the kitchen and the two women sit down to look at the photos with a coffee.'],
+['En la primera foto hay una chica joven en una bicicleta, delante del mar. Tiene el pelo largo y una sonrisa enorme. «¿Quién es?», pregunta Alicia. «Soy yo, a los dieciocho años», dice su madre. Alicia no puede creerlo.','In the first photo there is a young woman on a bicycle, in front of the sea. She has long hair and a huge smile. "Who is this?" asks Alicia. "It is me, at eighteen," says her mother. Alicia cannot believe it.'],
+['Después, ven la foto de la boda de sus padres. Su madre lleva un vestido blanco muy sencillo y su padre, un traje gris. Están delante de una iglesia pequeña. «Fue un día de mucha lluvia», recuerda Teresa, «pero fue muy bonito».','Then they see the photo of her parents\' wedding. Her mother is wearing a very simple white dress and her father a gray suit. They are in front of a small church. "It was a very rainy day," Teresa remembers, "but it was lovely."'],
+['Hay una foto de un hombre con bigote al lado de un coche viejo. Es el abuelo de Alicia, Ernesto. Era taxista en Santander durante cuarenta años. Alicia no lo conoció porque murió antes de nacer ella.','There is a photo of a man with a mustache next to an old car. It is Alicia\'s grandfather, Ernesto. He was a taxi driver in Santander for forty years. Alicia never knew him because he died before she was born.'],
+['Teresa cuenta historias del abuelo. Era muy divertido y conocía a todo el mundo en la ciudad. Una vez llevó en su taxi a un actor famoso de Hollywood y no lo reconoció. Alicia se ríe mucho.','Teresa tells stories about the grandfather. He was very funny and knew everybody in the city. Once he drove a famous Hollywood actor in his taxi and did not recognize him. Alicia laughs a lot.'],
+['Al final de la caja, hay una foto de una niña pequeña en la playa, con un cubo y una pala. Tiene la cara llena de arena. Es Alicia, a los tres años. Su madre dice: «Ese día no querías salir del agua».','At the bottom of the box, there is a photo of a little girl on the beach, with a bucket and a shovel. Her face is covered in sand. It is Alicia, at three years old. Her mother says, "That day you did not want to get out of the water."'],
+['Esa tarde, no limpian mucho el desván. Pero Alicia se lleva la caja a su casa. Quiere escanear las fotos y hacer un álbum para toda la familia. Por primera vez, conoce a su madre de otra manera.','That afternoon, they do not clean much of the attic. But Alicia takes the box home. She wants to scan the photos and make an album for the whole family. For the first time, she knows her mother in a different way.']],
+q:[
+['¿Dónde vive Alicia?','En Santander','En Bilbao','En Madrid','En Oviedo','«…vive en Santander.»'],
+['¿Por qué está Alicia en casa de su madre?','Para ayudarla a limpiar el desván','Para comer','Para buscar fotos','Para celebrar un cumpleaños','«…para ayudarla a limpiar el desván.»'],
+['¿Dónde encuentra Alicia la caja?','Debajo de una mesa','En un armario','En la cocina','En el garaje','«Debajo de una mesa, Alicia encuentra una caja…»'],
+['¿Quién es la chica de la bicicleta?','Su madre a los dieciocho años','Alicia de joven','Su abuela','Una amiga de su madre','«Soy yo, a los dieciocho años.»'],
+['¿Qué tiempo hacía el día de la boda?','Llovía mucho','Hacía mucho sol','Nevaba','Hacía viento','«Fue un día de mucha lluvia…»'],
+['¿Qué trabajo tenía el abuelo Ernesto?','Taxista','Pescador','Actor','Fotógrafo','«Era taxista en Santander…»'],
+['¿Por qué Alicia no conoció a su abuelo?','Porque murió antes de nacer ella','Porque vivía en otro país','Porque no se hablaban','Porque era muy pequeña','«…murió antes de nacer ella.»'],
+['¿Qué historia cuenta Teresa del abuelo?','Llevó a un actor famoso y no lo reconoció','Ganó la lotería','Conoció al rey','Tuvo un accidente','«…llevó en su taxi a un actor famoso… y no lo reconoció.»'],
+['¿Cuántos años tiene Alicia en la foto de la playa?','Tres','Cinco','Dieciocho','Uno','«Es Alicia, a los tres años.»'],
+['¿Qué quiere hacer Alicia con las fotos?','Escanearlas y hacer un álbum para la familia','Venderlas','Tirarlas','Ponerlas en la pared','«Quiere escanear las fotos y hacer un álbum para toda la familia.»']]},
+
+{t:'El mercadillo del domingo',e:'The Sunday flea market',v:'el mercadillo=flea market|regatear=to bargain|el puesto=stall|el disco=record|barato=cheap|la ganga=bargain',
+p:[
+['Todos los domingos por la mañana, en el centro de Madrid, hay un mercadillo muy famoso: el Rastro. Hay cientos de puestos con ropa, libros, muebles, cuadros y cosas antiguas. Miles de personas pasean por sus calles.','Every Sunday morning, in the center of Madrid, there is a very famous flea market: El Rastro. There are hundreds of stalls with clothes, books, furniture, paintings and antiques. Thousands of people stroll through its streets.'],
+['Óscar tiene treinta años y colecciona discos de vinilo. Va al Rastro casi todos los domingos. Busca un disco especial: el primer álbum de un grupo de rock español de los años ochenta. Lo busca desde hace tres años.','Óscar is thirty and collects vinyl records. He goes to El Rastro almost every Sunday. He is looking for a special record: the first album by a Spanish rock band from the eighties. He has been looking for it for three years.'],
+['Este domingo, Óscar llega a las nueve, cuando todavía hay poca gente. Hace frío. Compra un café en un bar y empieza a caminar. Mira en todos los puestos de discos. Hay música de todos los tipos: flamenco, jazz, pop, música clásica.','This Sunday, Óscar arrives at nine, when there are still few people. It is cold. He buys a coffee at a bar and starts walking. He looks at every record stall. There is music of every kind: flamenco, jazz, pop, classical music.'],
+['En una calle pequeña, ve un puesto nuevo. Un señor mayor vende discos dentro de cajas de fruta. Óscar mira caja por caja. En la última caja, debajo de unos discos de música clásica, lo ve: ¡es el disco que busca!','On a small street, he sees a new stall. An older man is selling records in fruit crates. Óscar looks through crate after crate. In the last crate, under some classical music records, he sees it: it is the record he is looking for!'],
+['El disco está en buen estado. Óscar está muy emocionado, pero intenta no mostrarlo. «¿Cuánto cuesta este?», pregunta con voz tranquila. «Treinta euros», dice el señor.','The record is in good condition. Óscar is very excited, but he tries not to show it. "How much is this one?" he asks in a calm voice. "Thirty euros," says the man.'],
+['En el Rastro, la gente regatea. Óscar dice: «¿Veinte euros?». El señor sonríe. «Veinticinco, y es una ganga. Era el disco favorito de mi hijo». Óscar pregunta por su hijo. El señor le cuenta que su hijo vive en Australia y le dejó todos sus discos.','At El Rastro, people bargain. Óscar says, "Twenty euros?" The man smiles. "Twenty-five, and it is a bargain. It was my son\'s favorite record." Óscar asks about his son. The man tells him that his son lives in Australia and left him all his records.'],
+['Hablan durante media hora sobre música. El señor, que se llama Fermín, conoce mucho los grupos de los años ochenta. Al final, Óscar paga veinticinco euros y compra también un disco de jazz por cinco.','They talk about music for half an hour. The man, whose name is Fermín, knows a lot about the bands of the eighties. In the end, Óscar pays twenty-five euros and also buys a jazz record for five.'],
+['Óscar vuelve a casa muy contento y pone el disco. Suena perfecto. Esa tarde, manda una foto del disco a Fermín. El domingo siguiente, Óscar vuelve al puesto de Fermín. Ahora no busca solo discos: también busca buenas conversaciones.','Óscar goes home very happy and puts on the record. It sounds perfect. That afternoon, he sends a photo of the record to Fermín. The next Sunday, Óscar goes back to Fermín\'s stall. Now he is not just looking for records: he is also looking for good conversations.']],
+q:[
+['¿Cuándo hay mercadillo en el Rastro?','Los domingos por la mañana','Los sábados por la tarde','Todos los días','Los viernes por la noche','«Todos los domingos por la mañana… hay un mercadillo…»'],
+['¿Qué colecciona Óscar?','Discos de vinilo','Libros antiguos','Cuadros','Monedas','«…colecciona discos de vinilo.»'],
+['¿Desde cuándo busca Óscar el disco?','Desde hace tres años','Desde hace un mes','Desde niño','Desde ayer','«Lo busca desde hace tres años.»'],
+['¿A qué hora llega Óscar?','A las nueve','A las once','A las doce','A las ocho','«…Óscar llega a las nueve…»'],
+['¿Dónde vende el señor los discos?','Dentro de cajas de fruta','En una tienda','En el suelo','En una mesa grande','«…vende discos dentro de cajas de fruta.»'],
+['¿Dónde está el disco que busca Óscar?','En la última caja, debajo de discos de música clásica','En la primera caja','Encima de la mesa','En la mano del señor','«En la última caja, debajo de unos discos de música clásica…»'],
+['¿Cuánto pide el señor al principio?','Treinta euros','Veinte euros','Veinticinco euros','Cincuenta euros','«Treinta euros», dice el señor.'],
+['¿Dónde vive el hijo del señor?','En Australia','En Madrid','En Inglaterra','En Argentina','«…su hijo vive en Australia…»'],
+['¿Cuánto paga Óscar por el disco que buscaba?','Veinticinco euros','Veinte euros','Treinta euros','Cinco euros','«…Óscar paga veinticinco euros…»'],
+['¿Qué hace Óscar el domingo siguiente?','Vuelve al puesto de Fermín','Va a otro mercado','Se queda en casa','Vende sus discos','«El domingo siguiente, Óscar vuelve al puesto de Fermín.»']]},
+
+{t:'La mudanza',e:'The move',v:'la mudanza=move (house)|la caja=box|el camión=truck|los muebles=furniture|subir=to carry up, go up|el barrio=neighborhood',
+p:[
+['Después de cinco años en un piso pequeño, Julia y Marcos se mudan a una casa más grande. Tienen un bebé, Leo, de seis meses, y necesitan más espacio. La casa nueva está en un barrio tranquilo, con un parque y una escuela cerca.','After five years in a small apartment, Julia and Marcos are moving to a bigger house. They have a baby, Leo, six months old, and they need more space. The new house is in a quiet neighborhood, with a park and a school nearby.'],
+['Durante dos semanas, preparan la mudanza. Ponen todas sus cosas en cajas: libros, platos, ropa, juguetes de Leo. Escriben en cada caja qué hay dentro y para qué habitación es. Tienen cuarenta y dos cajas.','For two weeks, they prepare for the move. They put all their things in boxes: books, plates, clothes, Leo\'s toys. They write on each box what is inside and which room it is for. They have forty-two boxes.'],
+['El día de la mudanza es un sábado de julio. Hace mucho calor. A las ocho de la mañana, llega un camión pequeño. Los hermanos de Marcos, Pablo y Diego, vienen a ayudar. La madre de Julia cuida a Leo en su casa.','Moving day is a Saturday in July. It is very hot. At eight in the morning, a small truck arrives. Marcos\'s brothers, Pablo and Diego, come to help. Julia\'s mother looks after Leo at her house.'],
+['El piso viejo está en un quinto piso y no hay ascensor. Bajar el sofá por la escalera es muy difícil. Pablo y Diego sudan mucho y Marcos se hace daño en un dedo. Pero a las once, el camión está lleno.','The old apartment is on the fifth floor and there is no elevator. Carrying the sofa down the stairs is very difficult. Pablo and Diego sweat a lot and Marcos hurts a finger. But by eleven, the truck is full.'],
+['La casa nueva está a veinte minutos. Tiene dos pisos, tres dormitorios, una cocina grande y un jardín pequeño con un árbol. Descargar el camión es más fácil porque no hay escaleras largas.','The new house is twenty minutes away. It has two floors, three bedrooms, a big kitchen and a small garden with a tree. Unloading the truck is easier because there are no long staircases.'],
+['A las dos, todos tienen mucha hambre. Pero no encuentran la caja de la cocina con los platos. Julia busca en todas las cajas. Al final, piden pizza y comen en el jardín, sentados en el suelo. Todos dicen que es la mejor pizza del mundo.','At two, everyone is very hungry. But they cannot find the kitchen box with the plates. Julia looks through all the boxes. In the end, they order pizza and eat in the garden, sitting on the ground. Everyone says it is the best pizza in the world.'],
+['Por la tarde, llega una vecina con una botella de limonada. Se llama Carmen y vive en la casa de al lado. Tiene dos hijos pequeños. «Bienvenidos al barrio», dice. Julia está muy contenta: Leo va a tener amigos cerca.','In the afternoon, a neighbor arrives with a bottle of lemonade. Her name is Carmen and she lives in the house next door. She has two small children. "Welcome to the neighborhood," she says. Julia is very happy: Leo is going to have friends nearby.'],
+['Por la noche, la casa está llena de cajas y no hay cortinas. Pero Julia, Marcos y Leo duermen en su nueva casa por primera vez. Y la caja de los platos... está en el coche de Pablo. ¡Él la descubre el lunes!','At night, the house is full of boxes and there are no curtains. But Julia, Marcos and Leo sleep in their new house for the first time. And the box with the plates... is in Pablo\'s car. He discovers it on Monday!']],
+q:[
+['¿Por qué se mudan Julia y Marcos?','Necesitan más espacio para su bebé','Cambian de trabajo','El piso es caro','Quieren vivir en el campo','«Tienen un bebé… y necesitan más espacio.»'],
+['¿Cuántos meses tiene Leo?','Seis','Tres','Doce','Nueve','«…Leo, de seis meses…»'],
+['¿Cuántas cajas tienen?','Cuarenta y dos','Veinte','Cincuenta','Doce','«Tienen cuarenta y dos cajas.»'],
+['¿En qué mes es la mudanza?','En julio','En agosto','En enero','En mayo','«…un sábado de julio.»'],
+['¿Quién cuida a Leo el día de la mudanza?','La madre de Julia','Los hermanos de Marcos','Una vecina','Marcos','«La madre de Julia cuida a Leo en su casa.»'],
+['¿En qué piso está el piso viejo?','En el quinto, sin ascensor','En el primero','En el tercero, con ascensor','En la planta baja','«El piso viejo está en un quinto piso y no hay ascensor.»'],
+['¿Cuántos dormitorios tiene la casa nueva?','Tres','Dos','Cuatro','Uno','«…tres dormitorios…»'],
+['¿Qué caja no encuentran?','La caja de la cocina con los platos','La caja de los juguetes','La caja de la ropa','La caja de los libros','«…no encuentran la caja de la cocina con los platos.»'],
+['¿Qué trae la vecina Carmen?','Una botella de limonada','Una tarta','Flores','Pizza','«…llega una vecina con una botella de limonada.»'],
+['¿Dónde está al final la caja de los platos?','En el coche de Pablo','En el camión','En el piso viejo','En el jardín','«…está en el coche de Pablo.»']]},
+
+{t:'Un fin de semana en Lisboa',e:'A weekend in Lisbon',v:'el viaje=trip|el tranvía=streetcar|el mirador=viewpoint|el pastel=pastry|perderse=to get lost|el barrio=neighborhood',
+p:[
+['Nuria y su amiga Sonia viven en Salamanca y trabajan en el mismo hospital. Son enfermeras. Este mes, tienen tres días libres al mismo tiempo, algo muy raro. Deciden hacer un viaje corto a Lisboa, la capital de Portugal.','Nuria and her friend Sonia live in Salamanca and work at the same hospital. They are nurses. This month, they have three days off at the same time, something very rare. They decide to take a short trip to Lisbon, the capital of Portugal.'],
+['Viajan en autobús de noche. El viaje dura siete horas. Llegan a Lisboa a las siete de la mañana, cansadas pero muy contentas. El hotel está en el barrio de Alfama, el barrio más antiguo de la ciudad.','They travel by night bus. The trip takes seven hours. They arrive in Lisbon at seven in the morning, tired but very happy. The hotel is in the Alfama neighborhood, the oldest neighborhood in the city.'],
+['Alfama tiene calles estrechas, escaleras y casas de colores. Hay ropa colgada en las ventanas y gatos en las puertas. Nuria y Sonia dejan las maletas en el hotel y salen a desayunar. Prueban los famosos pasteles de nata, pequeños y dulces, con canela.','Alfama has narrow streets, stairs and colorful houses. There is laundry hanging from the windows and cats in the doorways. Nuria and Sonia leave their bags at the hotel and go out for breakfast. They try the famous pastéis de nata, small and sweet, with cinnamon.'],
+['Después, toman el tranvía número 28, un tranvía amarillo y muy antiguo. Sube y baja por las colinas de la ciudad. Hay muchos turistas y el tranvía va lleno, pero las vistas son preciosas.','Then they take the number 28 streetcar, a very old yellow streetcar. It goes up and down the city\'s hills. There are many tourists and the streetcar is full, but the views are beautiful.'],
+['Por la tarde, quieren ir a un mirador para ver la puesta de sol. Pero se pierden. Las calles de Alfama son como un laberinto. Sonia mira el mapa en el móvil, pero el móvil no tiene batería.','In the afternoon, they want to go to a viewpoint to watch the sunset. But they get lost. The streets of Alfama are like a maze. Sonia looks at the map on her phone, but the phone is out of battery.'],
+['Nuria pregunta a una señora mayor. La señora no habla español, pero habla un poco de inglés. Con las manos, les explica el camino. Al final, las acompaña ella misma hasta el mirador. Se llama Graça y tiene ochenta años.','Nuria asks an older lady. The lady does not speak Spanish, but she speaks a little English. With her hands, she explains the way. In the end, she walks them to the viewpoint herself. Her name is Graça and she is eighty years old.'],
+['Desde el mirador, ven toda la ciudad: los tejados naranjas, el castillo y el río Tajo, muy ancho, como un mar. El cielo se pone rosa y naranja. Graça dice que el Tajo es el mismo río que pasa por Toledo, en España.','From the viewpoint, they see the whole city: the orange rooftops, the castle and the Tagus River, very wide, like a sea. The sky turns pink and orange. Graça says that the Tagus is the same river that flows through Toledo, in Spain.'],
+['Esa noche, cenan bacalao en un restaurante pequeño y escuchan fado, la música tradicional portuguesa. Es triste y bonita. Sonia dice: «Tenemos que volver». Nuria está de acuerdo. Y la próxima vez, van a llevar una batería extra para el móvil.','That night, they have cod at a small restaurant and listen to fado, traditional Portuguese music. It is sad and beautiful. Sonia says, "We have to come back." Nuria agrees. And next time, they are going to bring an extra battery for the phone.']],
+q:[
+['¿Qué trabajo tienen Nuria y Sonia?','Son enfermeras','Son médicas','Son profesoras','Son guías turísticas','«Son enfermeras.»'],
+['¿Dónde viven?','En Salamanca','En Lisboa','En Madrid','En Toledo','«…viven en Salamanca…»'],
+['¿Cómo viajan a Lisboa?','En autobús de noche','En avión','En coche','En tren','«Viajan en autobús de noche.»'],
+['¿Cuánto dura el viaje?','Siete horas','Tres horas','Doce horas','Una hora','«El viaje dura siete horas.»'],
+['¿Cómo es el barrio de Alfama?','Antiguo, con calles estrechas y casas de colores','Moderno, con edificios altos','Al lado de la playa','Muy nuevo','«…el barrio más antiguo… calles estrechas, escaleras y casas de colores.»'],
+['¿Qué desayunan?','Pasteles de nata','Churros','Pan con tomate','Tostadas','«Prueban los famosos pasteles de nata…»'],
+['¿De qué color es el tranvía 28?','Amarillo','Rojo','Azul','Verde','«…un tranvía amarillo y muy antiguo.»'],
+['¿Por qué no pueden usar el mapa del móvil?','Porque el móvil no tiene batería','Porque no hay internet','Porque lo pierden','Porque está en portugués','«…el móvil no tiene batería.»'],
+['¿Quién es Graça?','Una señora de ochenta años que las ayuda','La recepcionista del hotel','Una amiga de Sonia','Una guía turística','«Se llama Graça y tiene ochenta años.»'],
+['¿Qué cenan esa noche?','Bacalao','Sardinas','Paella','Pasteles de nata','«…cenan bacalao en un restaurante pequeño…»']]}
+);
+
+
+</script>
+<script>
+{
+const L={pre:{name:'Primeros pasos',sub:'Pre-A1 · first steps',tag:'Pre-A1',list:PRE},a1:{name:'Principiante',sub:'A1 · beginner',tag:'A1',list:A1}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let best=st('cuentosBest2')||{},opt=st('cuentosOpt')||{en:false,hide:false};
+let lvl='a1',cur=0,warned=false;
+const words=s=>s.p.map(x=>x[0]).join(' ').split(/\s+/).length;
+const mins=(s,l)=>Math.max(2,Math.round(words(s)/(l==='pre'?80:100)));
+const key=()=>lvl+'-'+(cur+1);
+
+function levels(){$('levels').innerHTML=Object.entries(L).map(([k,v])=>`<button type="button" data-l="${k}" class="${k===lvl?'on':''}">${v.name} (${v.list.length})<small>${v.sub}</small></button>`).join('')}
+function cards(){const list=L[lvl].list;$('cards').innerHTML=list.map((s,i)=>{const b=best[lvl+'-'+(i+1)];return `<button type="button" class="card${i===cur?' on':''}" data-i="${i}"><b>${i+1}</b><span>${esc(s.t)}</span><i>${b!=null?'★ '+b+'/10':''}</i></button>`}).join('')}
+
+function show(l,i){
+ stop();warned=false;lvl=l;cur=i;const s=L[l].list[i];
+ $('title').textContent=s.t;$('entitle').textContent=s.e;$('entitle').hidden=!opt.en;
+ const b=best[key()];
+ $('meta').innerHTML=`<span class="lvl">${L[l].tag}</span>Cuento ${i+1} de ${L[l].list.length} · ${words(s)} palabras · unos ${mins(s,l)} minutos`+(b!=null?` · mejor resultado: ${b}/10`:'');
+ $('story').innerHTML=s.p.map(([es,en])=>`<div class="par"><p class="es">${esc(es)}</p><p class="en" lang="en">${esc(en)}</p></div>`).join('');
+ $('vocab').innerHTML=s.v.split('|').map(x=>{const [a,b]=x.split('=');return `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`}).join('');
+ $('qs').innerHTML=s.q.map((q,n)=>{const ord=[0,1,2,3].sort(()=>Math.random()-.5);return `<fieldset class="q" id="q${n}"><legend>${n+1}. ${esc(q[0])}</legend>${ord.map(j=>`<label data-j="${j}"><input type="radio" name="a${n}" value="${j}"> <span>${esc(q[1+j])}</span></label>`).join('')}<div class="why" hidden></div></fieldset>`}).join('');
+ $('score').innerHTML='';$('check').hidden=false;
+ $('prev').disabled=i===0;$('next').textContent=i<L[l].list.length-1?'Siguiente →':'Volver al primero';
+ levels();cards();
+ {const c=$('cards').querySelector('.card.on'),w=$('cards');if(c&&w.scrollWidth>w.clientWidth)w.scrollLeft=c.offsetLeft-w.offsetLeft-8}
+ const h='#'+key();if(location.hash!==h)history.replaceState(null,'',h);
+ put('cuentosLast',h);
+}
+function grade(e){
+ e.preventDefault();const s=L[lvl].list[cur];
+ const blank=s.q.filter((q,n)=>!$('q'+n).querySelector('input:checked')).length;
+ if(blank&&!warned){warned=true;$('score').innerHTML=`<div class="score" role="status"><p>${blank} question${blank>1?'s are':' is'} still blank. Press “Corregir” again to check anyway.</p></div>`;return}
+ let ok=0;
+ s.q.forEach((q,n)=>{const f=$('q'+n),pick=f.querySelector('input:checked'),v=pick?+pick.value:-1;
+  f.querySelectorAll('label').forEach(l=>{const j=+l.dataset.j;l.classList.toggle('good',j===0);l.classList.toggle('miss',j===v&&v!==0);l.querySelector('input').disabled=true});
+  f.classList.toggle('right',v===0);f.classList.toggle('wrong',v!==0);
+  const w=f.querySelector('.why');w.hidden=false;w.textContent=(v===0?'✓ Correcto. ':'✗ ')+q[5];if(v===0)ok++});
+ const msg=ok===10?'¡Perfecto! Excellent work.':ok>=8?'¡Muy bien! You understood the story well.':ok>=6?'Bien. Re-read the story and look at the ones you missed.':'Keep going: turn on English, read again, then try the test once more.';
+ $('score').innerHTML=`<div class="score" role="status"><b>${ok}/10</b><p>${msg}</p></div>`;
+ $('check').hidden=true;
+ if(best[key()]==null||ok>best[key()]){best[key()]=ok;put('cuentosBest2',best)}
+ cards();$('score').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* read aloud */
+let speaking=false;
+function voice(){try{const v=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));return v.find(v=>/es-ES/i.test(v.lang))||v[0]}catch(e){}}
+function play(){
+ if(!('speechSynthesis' in window)){$('play').textContent='Audio no disponible';return}
+ stop();speaking=true;const ps=[...$('story').querySelectorAll('.es')],rate=+$('rate').value;let k=0;
+ const next=()=>{ps.forEach(p=>p.classList.remove('reading'));if(!speaking||k>=ps.length){speaking=false;return}
+  const p=ps[k];p.classList.add('reading');const u=new SpeechSynthesisUtterance(p.textContent);u.lang='es-ES';const v=voice();if(v)u.voice=v;u.rate=rate;
+  u.onend=()=>{k++;next()};u.onerror=()=>{speaking=false;ps.forEach(p=>p.classList.remove('reading'))};speechSynthesis.speak(u)};
+ next();
+}
+function stop(){speaking=false;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.story .reading').forEach(p=>p.classList.remove('reading'))}
+
+function applyOpt(){
+ $('story').classList.toggle('show-en',opt.en);$('eng').setAttribute('aria-pressed',opt.en);$('eng').textContent=opt.en?'Ocultar English':'English';$('entitle').hidden=!opt.en;
+ $('story').classList.toggle('hide',opt.hide);$('hide').setAttribute('aria-pressed',opt.hide);$('hide').textContent=opt.hide?'Mostrar texto':'Ocultar texto';$('hidetip').hidden=!opt.hide;
+ $('story').querySelectorAll('.peek').forEach(p=>p.classList.remove('peek'));put('cuentosOpt',opt);
+}
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lvl)show(b.dataset.l,0)});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b){show(lvl,+b.dataset.i);$('title').scrollIntoView({behavior:'smooth'})}});
+$('quiz').addEventListener('submit',grade);
+$('quiz').addEventListener('change',()=>{warned=false});
+$('retry').addEventListener('click',()=>{show(lvl,cur);$('quiz').scrollIntoView({behavior:'smooth'})});
+$('next').addEventListener('click',()=>{show(lvl,(cur+1)%L[lvl].list.length);$('title').scrollIntoView({behavior:'smooth'})});
+$('prev').addEventListener('click',()=>{if(cur>0){show(lvl,cur-1);$('title').scrollIntoView({behavior:'smooth'})}});
+$('play').addEventListener('click',play);$('stop').addEventListener('click',stop);
+$('eng').addEventListener('click',()=>{opt.en=!opt.en;applyOpt()});
+$('hide').addEventListener('click',()=>{opt.hide=!opt.hide;applyOpt()});
+$('story').addEventListener('click',e=>{const p=e.target.closest('.es');if(opt.hide&&p)p.classList.toggle('peek')});
+$('rate').addEventListener('input',e=>{$('rateV').textContent=(+e.target.value).toFixed(2)+'×'});
+try{speechSynthesis.getVoices()}catch(e){}
+const parse=h=>{const m=(h||'').match(/^#(pre|a1)-(\d+)$/);if(m){const i=+m[2]-1;if(i>=0&&i<L[m[1]].list.length)return [m[1],i]}return null};
+addEventListener('hashchange',()=>{const p=parse(location.hash);if(p&&(p[0]!==lvl||p[1]!==cur))show(p[0],p[1])});
+applyOpt();
+const start=parse(location.hash)||parse(st('cuentosLast'))||['pre',0];
+show(start[0],start[1]);
+}
+</script>
+</body>
+</html>
